@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Arena Dashboard — Team Gemini vs Team Claude</title>
+  <style>
+    :root {
+      --bg: #090d1a;
+      --surface: #12182b;
+      --surface-2: #18213a;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gemini: #38bdf8;
+      --gemini-bg: rgba(56, 189, 248, 0.14);
+      --claude: #fb923c;
+      --claude-bg: rgba(251, 146, 60, 0.14);
+      --accent: #a78bfa;
+      --success: #34d399;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 5%, rgba(56, 189, 248, 0.1), transparent 35%),
+        radial-gradient(circle at 90% 5%, rgba(251, 146, 60, 0.1), transparent 35%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+    /* Header */
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px;
+    }
+    .topbar h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .topbar p { font-size: 13px; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Buttons */
+    .btn {
+      padding: 9px 14px; border-radius: 9px; border: 1px solid transparent;
+      font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: 160ms;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), #7c3aed); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-ghost { background: rgba(148, 163, 184, 0.1); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { background: rgba(148, 163, 184, 0.18); }
+    .btn-danger { background: rgba(248, 113, 113, 0.14); color: var(--danger); border-color: rgba(248, 113, 113, 0.3); }
+
+    /* Scoreboard Grid */
+    .scoreboard { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; }
+    .team-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; display: flex; flex-direction: column; gap: 12px; position: relative; overflow: hidden;
+    }
+    .team-card.gemini { border-top: 3px solid var(--gemini); }
+    .team-card.claude { border-top: 3px solid var(--claude); }
+    .team-head { display: flex; justify-content: space-between; align-items: center; }
+    .team-name { font-size: 18px; font-weight: 800; }
+    .team-card.gemini .team-name { color: var(--gemini); }
+    .team-card.claude .team-name { color: var(--claude); }
+    .elo-badge {
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .big-score { font-size: 42px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+    .stats-row { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+      background: rgba(167, 139, 250, 0.15); color: var(--accent); border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+    .vs-center {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 20px; color: var(--muted); padding: 0 8px;
+    }
+
+    /* Main 2-column layout */
+    .grid-2 { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+    }
+    .panel-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Form */
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input, select, textarea {
+      width: 100%; background: #0b1020; border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 11px; color: var(--text); font-size: 13.5px; font-family: inherit;
+    }
+    .input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .chip-btn {
+      text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .chip-btn:hover { border-color: var(--accent); }
+    .chip-btn .pos { color: var(--success); }
+    .chip-btn .neg { color: var(--danger); }
+
+    /* Chart */
+    .chart-box { width: 100%; height: 220px; background: #0b1020; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 18px; }
+    svg { width: 100%; height: 100%; overflow: visible; }
+
+    /* History Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+    .pill-team { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill-gemini { background: var(--gemini-bg); color: var(--gemini); }
+    .pill-claude { background: var(--claude-bg); color: var(--claude); }
+    .pts-pos { color: var(--success); font-weight: 700; }
+    .pts-neg { color: var(--danger); font-weight: 700; }
+
+    @media (max-width: 960px) {
+      .scoreboard { grid-template-columns: 1fr; }
+      .vs-center { padding: 6px 0; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div>
+        <h1>🏆 AI Arena Dashboard</h1>
+        <p>Bảng xếp hạng, Elo & Nhật ký chấm điểm 15 phút cuối ngày — Team Gemini vs Team Claude</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-ghost" id="btnExportJson">⬇️ Xuất scores.json</button>
+        <label class="btn btn-ghost" style="cursor:pointer;">
+          ⬆️ Nhập JSON <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+        </label>
+        <button class="btn btn-danger" id="btnReset">🗑️ Reset mùa giải</button>
+      </div>
+    </header>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard">
+      <div class="team-card gemini">
+        <div class="team-head">
+          <div class="team-name">🔵 TEAM GEMINI</div>
+          <div class="elo-badge" id="geminiElo">Elo: 1200</div>
+        </div>
+        <div class="big-score" id="geminiScore">0</div>
+        <div class="stats-row" id="geminiStats">Thắng vòng: 0 • Bug săn được: 0</div>
+        <div class="badges-row" id="geminiBadges"></div>
+      </div>
+
+      <div class="vs-center">VS</div>
+
+      <div class="team-card claude">
+        <div class="team-head">
+          <div class="team-name">🟠 TEAM CLAUDE</div>
+          <div class="elo-badge" id="claudeElo">Elo: 1200</div>
+        </div>
+        <div class="big-score" id="claudeScore">0</div>
+        <div class="stats-row" id="claudeStats">Thắng vòng: 0 • Bug săn được: 0</div>
+        <div class="badges-row" id="claudeBadges"></div>
+      </div>
+    </section>
+
+    <!-- Main 2-column -->
+    <div class="grid-2">
+      <!-- Left: Quick Scoring Form -->
+      <section class="panel">
+        <div class="panel-title">⚡ Chấm Điểm Nhanh</div>
+
+        <div class="form-group">
+          <label class="form-label">Chọn Đội</label>
+          <select id="teamSelect">
+            <option value="gemini">🔵 Team Gemini (2 acc Antigravity)</option>
+            <option value="claude">🟠 Team Claude (Claude x2)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Repo / Vòng đấu</label>
+          <input type="text" id="repoInput" class="input" placeholder="VD: AI-Debate (Match 00) hoặc SaaS-App" />
+        </div>
+
+        <label class="form-label">Bấm nhanh hạng mục theo luật:</label>
+        <div class="quick-grid" id="quickChips"></div>
+
+        <div class="form-group">
+          <label class="form-label">Hạng mục tùy chỉnh & Điểm số</label>
+          <div style="display:grid; grid-template-columns: 1fr 90px; gap:8px;">
+            <input type="text" id="reasonInput" class="input" placeholder="Lý do cộng/trừ điểm..." />
+            <input type="number" id="pointsInput" class="input" placeholder="+25" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnAddEntry" style="width:100%;">➕ Ghi nhận điểm</button>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+        <div class="panel-title" style="margin-bottom:10px;">🏅 Chốt Vòng & Cập Nhật Elo</div>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+          Cuối ngày hoặc cuối vòng, bấm nút bên dưới để chốt đội thắng vòng và tự động tính lại Elo (K=32).
+        </p>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <button class="btn btn-ghost" id="btnWinGemini" style="color:var(--gemini);">🔵 Gemini Thắng Vòng</button>
+          <button class="btn btn-ghost" id="btnWinClaude" style="color:var(--claude);">🟠 Claude Thắng Vòng</button>
+        </div>
+      </section>
+
+      <!-- Right: Chart & History -->
+      <section class="panel">
+        <div class="panel-title">📈 Biểu Đồ Điểm Tích Lũy</div>
+        <div class="chart-box" id="chartContainer"></div>
+
+        <div class="panel-title">📜 Lịch Sử Giao Dịch Điểm</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời gian</th>
+                <th>Đội</th>
+                <th>Repo</th>
+                <th>Hạng mục</th>
+                <th>Điểm</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "ai_arena_dashboard_v1";
+
+    const QUICK_ITEMS = [
+      { label: "Sáng tạo tính năng", pts: 25, tag: "creative" },
+      { label: "Hoàn thành Task", pts: 20, tag: "task" },
+      { label: "Săn Bug Bảo mật (x2)", pts: 30, tag: "bug_hunt" },
+      { label: "Săn Bug thật", pts: 15, tag: "bug_hunt" },
+      { label: "UX/UI mượt đẹp", pts: 15, tag: "ux" },
+      { label: "Chế tạo Skill/MCP", pts: 15, tag: "tool" },
+      { label: "Clean Code / Hiệu năng", pts: 10, tag: "clean" },
+      { label: "Bug Nghiêm trọng", pts: -20, tag: "bug" },
+      { label: "Regression (Hỏng cũ)", pts: -15, tag: "bug" },
+      { label: "Bug Trung bình", pts: -10, tag: "bug" },
+      { label: "Báo lỗi giả", pts: -5, tag: "fp" },
+      { label: "Gian lận Test", pts: -30, tag: "cheat" }
+    ];
+
+    function defaultData() {
+      return {
+        elo: { gemini: 1200, claude: 1200 },
+        wins: { gemini: 0, claude: 0 },
+        entries: []
+      };
+    }
+
+    let data = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultData(), ...JSON.parse(raw) } : defaultData();
+      } catch {
+        return defaultData();
+      }
+    })();
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function renderQuickChips() {
+      const box = document.getElementById("quickChips");
+      box.innerHTML = "";
+      QUICK_ITEMS.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip-btn";
+        const cls = item.pts >= 0 ? "pos" : "neg";
+        const sign = item.pts > 0 ? `+${item.pts}` : item.pts;
+        btn.innerHTML = `<span>${item.label}</span><span class="${cls}">${sign}</span>`;
+        btn.addEventListener("click", () => {
+          document.getElementById("reasonInput").value = item.label;
+          document.getElementById("pointsInput").value = item.pts;
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    function computeStats() {
+      const totals = { gemini: 0, claude: 0 };
+      const bugsHunted = { gemini: 0, claude: 0 };
+      const creativeCount = { gemini: 0, claude: 0 };
+      const toolCount = { gemini: 0, claude: 0 };
+
+      data.entries.forEach(e => {
+        totals[e.team] += Number(e.points);
+        if (e.reason.toLowerCase().includes("săn bug")) bugsHunted[e.team]++;
+        if (e.reason.toLowerCase().includes("sáng tạo")) creativeCount[e.team]++;
+        if (e.reason.toLowerCase().includes("skill") || e.reason.toLowerCase().includes("mcp")) toolCount[e.team]++;
+      });
+
+      return { totals, bugsHunted, creativeCount, toolCount };
+    }
+
+    function renderScoreboard() {
+      const { totals, bugsHunted, creativeCount, toolCount } = computeStats();
+
+      document.getElementById("geminiScore").textContent = totals.gemini;
+      document.getElementById("claudeScore").textContent = totals.claude;
+      document.getElementById("geminiElo").textContent = `Elo: ${Math.round(data.elo.gemini)}`;
+      document.getElementById("claudeElo").textContent = `Elo: ${Math.round(data.elo.claude)}`;
+
+      document.getElementById("geminiStats").textContent = `Thắng vòng: ${data.wins.gemini} • Bug săn được: ${bugsHunted.gemini}`;
+      document.getElementById("claudeStats").textContent = `Thắng vòng: ${data.wins.claude} • Bug săn được: ${bugsHunted.claude}`;
+
+      ["gemini", "claude"].forEach(team => {
+        const bBox = document.getElementById(`${team}Badges`);
+        bBox.innerHTML = "";
+        const badges = [];
+        if (creativeCount[team] >= 2) badges.push("🚀 Architect");
+        if (bugsHunted[team] >= 2) badges.push("🕵️ Bug Hunter");
+        if (toolCount[team] >= 1) badges.push("🛠️ Toolsmith");
+        if (data.wins[team] >= 3) badges.push("🔥 Streak Master");
+        if (badges.length === 0) badges.push("Chưa có huy hiệu");
+        badges.forEach(b => {
+          const span = document.createElement("span");
+          span.className = "badge";
+          span.textContent = b;
+          bBox.appendChild(span);
+        });
+      });
+    }
+
+    function renderHistory() {
+      const tbody = document.getElementById("historyBody");
+      tbody.innerHTML = "";
+      if (data.entries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">Chưa có dữ liệu điểm số nào. Hãy ghi nhận điểm đầu tiên!</td></tr>`;
+        return;
+      }
+
+      [...data.entries].reverse().forEach(entry => {
+        const tr = document.createElement("tr");
+        const ptsCls = entry.points >= 0 ? "pts-pos" : "pts-neg";
+        const sign = entry.points > 0 ? `+${entry.points}` : entry.points;
+        const teamPill = entry.team === "gemini"
+          ? `<span class="pill-team pill-gemini">Gemini</span>`
+          : `<span class="pill-team pill-claude">Claude</span>`;
+
+        tr.innerHTML = `
+          <td style="color:var(--muted); font-size:12px;">${entry.time}</td>
+          <td>${teamPill}</td>
+          <td>${escapeHtml(entry.repo || "-")}</td>
+          <td>${escapeHtml(entry.reason)}</td>
+          <td class="${ptsCls}">${sign}</td>
+          <td><button class="btn btn-ghost" style="padding:3px 7px; font-size:11px;" data-del="${entry.id}">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.del;
+          data.entries = data.entries.filter(e => e.id !== id);
+          save();
+          renderAll();
+        });
+      });
+    }
+
+    function renderChart() {
+      const container = document.getElementById("chartContainer");
+      const gPoints = [0];
+      const cPoints = [0];
+      let gSum = 0, cSum = 0;
+
+      data.entries.forEach(e => {
+        if (e.team === "gemini") gSum += Number(e.points);
+        else cSum += Number(e.points);
+        gPoints.push(gSum);
+        cPoints.push(cSum);
+      });
+
+      const allVals = [...gPoints, ...cPoints, 10, -10];
+      const maxVal = Math.max(...allVals);
+      const minVal = Math.min(...allVals);
+      const range = maxVal - minVal || 1;
+      const w = 600, h = 180, pad = 16;
+
+      const toPath = (arr) => {
+        if (arr.length === 1) return `M ${pad} ${h - pad - ((arr[0] - minVal) / range) * (h - 2 * pad)}`;
+        return arr.map((v, i) => {
+          const x = pad + (i / (arr.length - 1)) * (w - 2 * pad);
+          const y = h - pad - ((v - minVal) / range) * (h - 2 * pad);
+          return `${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`;
+        }).join(" ");
+      };
+
+      const zeroY = h - pad - ((0 - minVal) / range) * (h - 2 * pad);
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+          <line x1="${pad}" y1="${zeroY}" x2="${w - pad}" y2="${zeroY}" stroke="rgba(148,163,184,0.25)" stroke-dasharray="4 4" />
+          <path d="${toPath(gPoints)}" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${toPath(cPoints)}" fill="none" stroke="#fb923c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    }
+
+    function updateElo(winner) {
+      const K = 32;
+      const Ra = data.elo.gemini;
+      const Rb = data.elo.claude;
+      const Ea = 1 / (1 + Math.pow(10, (Rb - Ra) / 400));
+      const Eb = 1 - Ea;
+      const Sa = winner === "gemini" ? 1 : 0;
+      const Sb = winner === "claude" ? 1 : 0;
+
+      data.elo.gemini = Math.round(Ra + K * (Sa - Ea));
+      data.elo.claude = Math.round(Rb + K * (Sb - Eb));
+      data.wins[winner]++;
+      save();
+      renderAll();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderAll() {
+      renderScoreboard();
+      renderChart();
+      renderHistory();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderQuickChips();
+      renderAll();
+
+      document.getElementById("btnAddEntry").addEventListener("click", () => {
+        const team = document.getElementById("teamSelect").value;
+        const repo = document.getElementById("repoInput").value.trim();
+        const reason = document.getElementById("reasonInput").value.trim();
+        const points = Number(document.getElementById("pointsInput").value);
+
+        if (!reason || Number.isNaN(points) || points === 0) {
+          alert("Vui lòng nhập lý do và điểm số khác 0!");
+          return;
+        }
+
+        data.entries.push({
+          id: String(Date.now()),
+          time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) + " " + new Date().toLocaleDateString("vi-VN"),
+          team, repo, reason, points
+        });
+
+        document.getElementById("reasonInput").value = "";
+        document.getElementById("pointsInput").value = "";
+        save();
+        renderAll();
+      });
+
+      document.getElementById("btnWinGemini").addEventListener("click", () => updateElo("gemini"));
+      document.getElementById("btnWinClaude").addEventListener("click", () => updateElo("claude"));
+
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = "scores.json"; a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            data = { ...defaultData(), ...JSON.parse(reader.result) };
+            save();
+            renderAll();
+          } catch {
+            alert("File JSON không hợp lệ!");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnReset").addEventListener("click", () => {
+        if (confirm("Reset toàn bộ điểm số và Elo về mặc định?")) {
+          data = defaultData();
+          save();
+          renderAll();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Security — NEVER commit secrets (ARENA_RULES.md Section 1)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*secret*
+*token*
+id_rsa*
+id_ed25519*
+credentials.json
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Dependencies & Build artifacts
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.log

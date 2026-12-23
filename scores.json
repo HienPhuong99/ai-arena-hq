@@ -1,0 +1,11 @@
+{
+  "elo": {
+    "gemini": 1200,
+    "claude": 1200
+  },
+  "wins": {
+    "gemini": 0,
+    "claude": 0
+  },
+  "entries": []
+}
