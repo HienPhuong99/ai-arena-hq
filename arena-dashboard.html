@@ -141,6 +141,7 @@
         <p>Bảng xếp hạng, Elo & Nhật ký chấm điểm 15 phút cuối ngày — Team Gemini vs Team Claude</p>
       </div>
       <div class="top-actions">
+        <button class="btn btn-ghost" id="btnOfficial">🔄 Tải điểm chính thức</button>
         <button class="btn btn-ghost" id="btnExportJson">⬇️ Xuất scores.json</button>
         <label class="btn btn-ghost" style="cursor:pointer;">
           ⬆️ Nhập JSON <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
@@ -362,12 +363,12 @@
           : `<span class="pill-team pill-claude">Claude</span>`;
 
         tr.innerHTML = `
-          <td style="color:var(--muted); font-size:12px;">${entry.time}</td>
+          <td style="color:var(--muted); font-size:12px;">${escapeHtml(entry.time)}</td>
           <td>${teamPill}</td>
           <td>${escapeHtml(entry.repo || "-")}</td>
           <td>${escapeHtml(entry.reason)}</td>
-          <td class="${ptsCls}">${sign}</td>
-          <td><button class="btn btn-ghost" style="padding:3px 7px; font-size:11px;" data-del="${entry.id}">✕</button></td>
+          <td class="${ptsCls}">${escapeHtml(sign)}</td>
+          <td><button class="btn btn-ghost" style="padding:3px 7px; font-size:11px;" data-del="${escapeHtml(entry.id)}">✕</button></td>
         `;
         tbody.appendChild(tr);
       });
@@ -437,8 +438,20 @@
       renderAll();
     }
 
+    // scores.json trên GitHub là bản chính thức, do Nút Phán Quyết của Synapse đẩy lên.
+    // GitHub giữ cache tệp này khoảng 5 phút.
+    const OFFICIAL_URL = "https://raw.githubusercontent.com/HienPhuong99/ai-arena-hq/main/scores.json";
+
+    async function loadOfficial() {
+      const res = await fetch(OFFICIAL_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      data = { ...defaultData(), ...(await res.json()) };
+      save();
+      renderAll();
+    }
+
     function escapeHtml(s) {
-      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function renderAll() {
@@ -448,8 +461,16 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      const hasLocalScores = localStorage.getItem(STORAGE_KEY) !== null;
       renderQuickChips();
       renderAll();
+      // Chỉ tự tải khi trình duyệt này chưa có điểm riêng, để không ghi đè điểm chưa xuất.
+      if (!hasLocalScores) loadOfficial().catch(() => {});
+
+      document.getElementById("btnOfficial").addEventListener("click", () => {
+        if (data.entries.length && !confirm("Thay điểm đang lưu trên trình duyệt này bằng điểm chính thức trên GitHub?")) return;
+        loadOfficial().catch((err) => alert(`Không tải được điểm chính thức: ${err.message}`));
+      });
 
       document.getElementById("btnAddEntry").addEventListener("click", () => {
         const team = document.getElementById("teamSelect").value;
