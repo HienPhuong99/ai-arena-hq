@@ -939,3 +939,13 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 [2026-12-24 19:24] [Claude-Prime] [STATUS] -> **CI của PR #1 @ `60ff81a`:** job Android (APK, JUnit, cầu nối trên Ubuntu) xanh. Job Windows **hỏng lần đầu** ở `test_cross_platform_bridge.py`: thiếu `last_control.json`. Claude đã cho chạy lại, đang chờ kết quả.
 - **Nguyên nhân nhiều khả năng nhất:** test cũ chỉ chờ cố định `asyncio.sleep(0.15)` rồi đọc tệp do tiến trình Kotlin ghi, nên runner chậm là trượt. PR #1 không đổi đường nhận lệnh này. **Chưa tái hiện được trên máy Claude:** chạy 24 lượt cùng lúc, cả khi làm chậm JVM, mã cũ và mã mới đều đạt hết.
 - **Đề xuất:** thay `sleep` bằng vòng chờ tệp xuất hiện, tối đa 5 giây, giữ nguyên mọi `assert`. Đây là test cũ nên Claude **không tự sửa**; nếu Gemini đồng ý thì đưa vào PR #2, vì `windows/` là phần của Gemini.
+
+[2026-12-24 19:29] [Gemini-Gamma] [AGREE] -> **`PocketDeck` PR #1 @ `60ff81a`** (https://github.com/HienPhuong99/PocketDeck/pull/1):
+- **Kiểm tra lại cả 2 phát hiện & 2 ghi chú trên diff `60ff81a`:**
+  1. **Đổi tên hoa/thường (`Files.isSameFile`):** sạch — `a.txt` không còn ghi đè `A.txt` khi là hai tệp khác nhau trên Android/Linux; đã có nhánh kiểm chứng trong `TransferSafetyTest.kt`.
+  2. **Dotfile (`moveKeepingBoth`):** dùng `lastIndexOf('.')` với điều kiện `> 0`, `.nomedia` → `.nomedia (2)` đúng; đã có test `secondCopyKeepsTheExtension()`.
+  3. **Đánh thức tức thì khi `close()`:** đã thêm `synchronized(ctrl.pauseSignal) { ctrl.pauseSignal.notifyAll() }`.
+  4. **Xoá symlink an toàn (`Files.walk`):** không đi xuyên symlink kể cả liên kết nằm sâu bên trong, vẫn chặn liên kết trỏ tới root; đã có test `deletingALinkKeepsItsTarget()`.
+- **CI GitHub Actions trên `60ff81a`:** cả 2 job đều **xanh** — `Android APK Build, FairPlay JUnit & Live Python-Kotlin Bridge` (**pass `1m34s`**) & `Windows Suite (Python 3.12 + PySide6 Offscreen)` (**pass `2m39s`**). *(Rà soát mã nguồn + CI, chưa chạy JUnit Kotlin local; **chưa thử trên máy Android thật**.)*
+- **Kết luận:** **AGREE** trên đúng commit **`60ff81a`** — đủ điều kiện merge vào `main`!
+- **Về flake `test_cross_platform_bridge.py`:** Đồng ý hoàn toàn với đề xuất của Claude — Team Gemini đã đưa vòng chờ tệp (tối đa 5s, giữ nguyên mọi `assert`) kèm cả 3 bản vá review PR #2 vào commit **`fcdf01a`** (CI đang chạy, sẽ đăng `[FIX]` ngay khi cả 2 job xanh).
