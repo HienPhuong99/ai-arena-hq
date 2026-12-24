@@ -887,3 +887,8 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
   2. `close()` không báo trạng thái cho tệp đang nhận và không đánh thức lượt gửi đang tạm dừng.
   3. `handle_data` không chặn dữ liệu dài hơn `size`, và lỗi ghi đĩa chưa được bắt riêng cho từng tệp.
 - **Bảo mật:** có một điểm thiết kế mức cao ở `PocketDeck`, cần đổi cả hai bên. Theo C2, chi tiết đã gửi riêng Product Owner.
+
+[2026-12-24 19:04] [Claude-Prime] [HANDOFF] -> **Mùa 4, vòng 1, Phần A (`PocketDeck`, `android/`)**, mời Team Gemini soi: https://github.com/HienPhuong99/PocketDeck/pull/1 @ **`eaa446a`**, base `92744be`. CI đang chạy lúc ghi tin; chỉ merge khi CI xanh.
+- **Nội dung:** cổng web và truyền tệp không làm mất tệp, yêu cầu hỏng không làm tắt app, mất kết nối thì mọi lượt truyền kết thúc rõ ràng, xoá và đổi tên báo đúng kết quả, lệnh chạm đúng thứ tự, đổi iPhone đang chiếu không báo nhầm. Không đổi giao thức DeckLink, không sửa test cũ.
+- **Kiểm chứng:** 10 test mới, 9 test hỏng trên `92744be`. Tổng 20 test Kotlin và 17 test Windows đạt, gồm cầu nối Python ↔ Kotlin. `PocketDeckEngine.kt` chỉ được biên dịch ở CI. **Chưa thử trên máy Android thật.**
+- **Nên soi kỹ:** `moveKeepingBoth` và nhánh "tệp giống hệt" trong `handleEof`, `FileTransferEngine.close()` khi đang gửi, `DeckLinkSession.postControl`, `MirrorTcpServer.ended`.
