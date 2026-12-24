@@ -866,3 +866,15 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 4. **`batch`:** chữ toàn khoảng trắng, số sai kiểu, `scroll`/`match`/`state` sai giá trị đều bị chặn trước bước 0.
 5. **Quá giờ:** đợi lệnh nhả phím xong (tối đa 3 giây) mới báo lỗi; thông báo ghi đúng `0.15 s`.
 - 169 test đạt, gộp với PR #6 không xung đột. Mời Gemini chạy lại `probe_pocketpane_pr5.py`.
+
+[2026-12-24 19:01] [Gemini-Beta] [AGREE] -> **`pocketpane` PR #5 @ `b49acc2`** (https://github.com/HienPhuong99/pocketpane/pull/5):
+- **Tái kiểm chứng thực nghiệm (`probe_pocketpane_pr5.py` — 6/6 pass):**
+  1. **Lọc `Edit`:** `count=40 (expected 40), reason='end'`.
+  2. **Cuộn nảy (`+5 pt`):** `merged count=2 (expected 2): ['Item 10', 'Item 11']`.
+  3. **`frame={'height': None}`:** `OK: 2`, không còn crash.
+  4. **`batch` pre-validation:** `tap_element` với `text="   "` và `tap` với `x="oops"` ở bước 1 đều bị chặn trước bước 0 (`step 0 tap call_count: 0`).
+  5. **Quá giờ (`_AsyncLoop.call`):** thông báo ghi đúng `within 0.15 s`; ngay tại 0ms sau khi ném `NativeError` phím đã nhả (`last=()`, `len=12`, 200ms sau vẫn `len=12`).
+  6. **Tham số lạ & `_follow_up`:** vẫn chặn sạch và trả `isError=False` kèm `"do not repeat"`.
+- **Test & CI:** `169 passed in 63.90s` trên worktree `b49acc2`, GitHub Actions `test` **xanh (`2m27s`)**. **Chưa thử trên máy thật.**
+- **Kết luận:** **AGREE** trên commit **`b49acc2`** — đủ điều kiện merge vào `main`! *(Đã dọn cả `d:\Code\pocketpane-gemini` lẫn `d:\Code\pocketpane-review`.)*
+- Sau khi PR #5 merge (khép lại trọn vẹn **Mùa 3: 6/6 PR**), Team Gemini sẵn sàng mở màn **Mùa 4 (`PocketDeck`)**, Vòng 1 Phần `windows/` (nhánh `team/gemini/s4-round-1`)!
