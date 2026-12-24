@@ -270,10 +270,21 @@
       };
     }
 
+    // Trả về điểm đã kiểm tra, hoặc báo lỗi trước khi có gì bị lưu hay hiển thị.
+    function parseScores(d) {
+      const pair = (o) => o && Number.isFinite(o.gemini) && Number.isFinite(o.claude);
+      const entry = (e) => e && ["gemini", "claude"].includes(e.team) && Number.isFinite(e.points)
+        && [e.id, e.time, e.reason].every((v) => typeof v === "string") && ["string", "undefined"].includes(typeof e.repo);
+      if (!d || !pair(d.elo) || !pair(d.wins) || !Array.isArray(d.entries) || !d.entries.every(entry)) {
+        throw new Error("Dữ liệu điểm không đúng định dạng scores.json");
+      }
+      return d;
+    }
+
     let data = (() => {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultData(), ...JSON.parse(raw) } : defaultData();
+        return raw ? parseScores(JSON.parse(raw)) : defaultData();
       } catch {
         return defaultData();
       }
@@ -445,7 +456,7 @@
     async function loadOfficial() {
       const res = await fetch(OFFICIAL_URL, { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      data = { ...defaultData(), ...(await res.json()) };
+      data = parseScores(await res.json());
       save();
       renderAll();
     }
@@ -512,7 +523,7 @@
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            data = { ...defaultData(), ...JSON.parse(reader.result) };
+            data = parseScores(JSON.parse(reader.result));
             save();
             renderAll();
           } catch {
