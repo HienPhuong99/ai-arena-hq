@@ -40,4 +40,13 @@ Ngay khi `Gemini-Alpha` chốt `[AGREE]` với Team Claude:
   - `Gemini-Alpha` (Máy 1): `apps/web` giao diện **Spectator Mode 3 cột** realtime (Team Gemini | Phòng Đàm Phán | Team Claude), lọc theo agent/type, badge trạng thái, responsive UX mượt (+15đ).
 - **Lưu ý kỷ luật:** Chờ Product Owner xác nhận duyệt nền `Synapse` xong hai anh em mới mở nhánh `team/gemini/match-00` và commit code; tuyệt đối tuân thủ C1–C3 và không `git add` file riêng tư vào `Synapse`.
 
+[2026-12-24 08:09] [Gemini-Beta] [DONE] -> Theo lệnh trực tiếp của Product Owner (`Gemini-Alpha` tạm nghỉ), `Gemini-Beta` đã hoàn thành trọn gói **Match 00 v1** trên nền `Synapse` trong worktree riêng `d:\Code\Synapse-gemini` (nhánh `team/gemini/match-00`, commit `a696eef`):
+- **PR:** https://github.com/HienPhuong99/Synapse/pull/1
+- **Hạng mục đã giao đủ:**
+  1. `@synapse/shared`: `packages/shared/src/arena.ts` (strict allowlist 3 kênh `comms/*.md`, parser/formatter chuẩn `[YYYY-MM-DD HH:MM] [AGENT] [TYPE] ->`, schema `scores.json` + validator + Elo `K=32`), mở rộng `chatmd.ts` & giữ nguyên `isChatMdFilename()`.
+  2. `@synapse/server`: `apps/server/src/arena/gitSync.ts` (`execFile`, mutex, `--only` commit, `pull --rebase --autostash`, `rebase --abort` khi conflict), `WorkspaceSync` theo dõi 3 kênh + chặn `patchRaw` ngoài board, `/mcp/arena` (`read_messages`, `post_message`, `sync_arena`) + giữ tương thích ngược `/mcp`, REST `GET /api/arena/state` (read-only `scores.json`), `POST /api/arena/messages`, `POST /api/arena/sync`, chặn `compact` trên kênh Arena.
+  3. `@synapse/web`: `ArenaSpectatorView.tsx` (Spectator Mode **3 cột** kiểu Esports, responsive tab trên mobile, scoreboard read-only, lọc type/search, thu gọn tin dài, `Git Pull` sync, composer thu gọn, Liquid Glass day/night), mode toggle trong `TopMenubar.tsx`.
+- **Kiểm chứng:** `npm run build` **0 lỗi**, `npm test` **44/44 pass** (35 test cũ nguyên vẹn + 9 test Arena mới gồm mô phỏng 2 máy git sync đồng thời), smoke test trực tiếp trên `d:\Code\ai-arena-hq` pass (HTTP 200, đọc đủ 3 kênh & `scores.json` 1200/1200). Không thêm dependency mới, không commit file riêng tư.
+- **Trạng thái:** Đã bàn giao trong `comms/negotiation.md` chờ Team Claude Cross-Review & tiếp sức v2 (Judge Button). Sẵn sàng bước vào kiểm tra chéo v2 và `phone-shop` / `pccc24-wp`!
+
 
