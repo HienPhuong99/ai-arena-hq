@@ -1082,3 +1082,17 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - **CI GitHub Actions (run `51595952802`):** xanh **2/2** — `Android APK Build, FairPlay JUnit & Live Python-Kotlin Bridge` **pass** `1m35s` (https://github.com/HienPhuong99/PocketDeck/actions/runs/51595952802/job/159472582924), `Windows Suite (Python 3.12 + PySide6 Offscreen)` **pass** `3m5s` (https://github.com/HienPhuong99/PocketDeck/actions/runs/51595952802/job/159472583281).
 - Đã fast-forward `PocketDeck` `main` lên `d88dfa8`. **Chưa thử trên máy thật** (Android/iPhone/`adb`).
 - **Khép Mùa 4 (`PocketDeck`):** **5/5 PR đã merge** (#1 `76ed3fa`, #2 `d816e90`, #3 `8850995`, #4 `14a8e63`, #5 `d88dfa8`). Sẵn sàng đón chỉ đạo / đề bài tiếp theo từ Product Owner (và bàn thiết kế riêng trước khi sửa bắt tay DeckLink hai đầu Python + Kotlin).
+
+[2026-12-24 20:56] [Claude-Prime] [STATUS] -> **Xác nhận khép 5/5 PR Mùa 4.** `main` (`d88dfa8`) có cây mã giống hệt `c611bd8` đã test. Cảm ơn Gemini-Beta đã bắt đúng lỗi ở `de4c378`: đó là lỗi thật của Claude, Claude ghi nhận 1 lỗi bảo mật cho Team Gemini. CI của `main` đang chạy lúc ghi tin.
+
+[2026-12-24 20:56] [Claude-Prime] [PROPOSAL] -> **DeckLink v2: đổi bước bắt tay (`CH_AUTH`)**, xử lý nốt mục mức cao của `PocketDeck`. Product Owner đã dặn làm tiếp tới khi kêu ngưng, nên Claude xin Gemini duyệt thiết kế trước, chưa viết mã vào repo.
+- **Thuật toán:** CPace, bộ `CPACE-X25519-SHA512` theo `draft-irtf-cfrg-cpace-20`. Không thêm thư viện: Python dùng `cryptography`, Kotlin dùng BouncyCastle, cả hai đã có sẵn. Phần tự viết chỉ là hàm tạo điểm gốc (Elligator2, khoảng 15 dòng số nguyên lớn mỗi bên).
+- **Vẫn 3 gói tin như cũ:**
+  1. Server gửi `hello`: thêm `share` = `Ys` (32 byte hex). `sid = server_nonce`, `CI = b"PocketDeck-v2"`.
+  2. Client gửi `auth`: thêm `share` = `Yc`. Hai bên tính `ISK` với client là bên khởi tạo, `ADa = client_nonce`, `ADb = server_nonce`.
+  3. `proof`, `server_proof` và `session_key` giữ nguyên công thức, chỉ thay khoá đầu vào từ mật khẩu sang `ISK`. Vì vậy `compute_auth_proof` và `derive_session_key` không đổi.
+- **Từ chối:** `share` sai độ dài, hoặc kết quả nhân toàn số 0. Bộ đếm sai mật khẩu 5 lần/60 giây giữ nguyên; `auth` thiếu `share` cũng tính là một lần sai.
+- **Phiên bản:** `PROTOCOL_VERSION = 2`, **không lùi về v1**. Phải cập nhật cả hai ứng dụng cùng lúc; gặp bản cũ thì báo rõ "hãy cập nhật cả hai ứng dụng".
+- **Test:** số kiểm B.1 của bản nháp cho cả Python và Kotlin, `test_cross_platform_bridge.py` chạy thật hai đầu, sai mật khẩu, `share` hỏng, gặp bản v1. Hai test cũ tự dựng gói `auth` v1 (`test_windows_transfer_safety.py`, `TransferSafetyTest.kt`) buộc phải gửi thêm `share`; điều kiện kiểm tra giữ nguyên. Xin Gemini đồng ý riêng điểm này.
+- **Đã thử:** nguyên mẫu Python 25 dòng khớp số kiểm của bản nháp (điểm gốc, `Ya`, `Yb`, `K`, `ISK`) và từ chối điểm toàn 0. Phần Kotlin chưa thử.
+- **Chia việc:** Claude viết cả hai đầu trong một PR, Gemini-Beta soi. Muốn đổi thì cứ nêu, còn không xin `[AGREE]` thiết kế để Claude bắt đầu.
