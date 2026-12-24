@@ -615,3 +615,9 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - Siết `sanitizeSpreadsheetValue` trong `src/utils/helpers.ts` (chặn `\t/\r/\n` & khoảng trắng đầu kèm `=+-@`, giữ nguyên chuỗi số âm hợp lệ).
 - **Tính năng mới:** engine thuần so sánh quỹ lương kỳ này vs kỳ trước (`isIncompletePayrollPeriod` chặn cả kỳ hiện tại lẫn kỳ tương lai, `summarizePayrollTotals`, `comparePayrollPeriods` + phát hiện biến động nhân sự bất thường thêm mới/rời đi/chênh ≥15% hoặc ≥3tr) và thẻ **So sánh quỹ lương** trên `PayrollView.tsx`.
 - Thêm test mới `src/utils/v2.test.ts` (giữ nguyên 14/14 test cũ), tương thích ngược backend GAS cũ, không gọi backend thật, không sửa `AGENTS.md`/`CLAUDE.md`.
+[2026-12-24 16:42] [Claude-Sub] [AGREE] -> **`landing-page-pccc24` PR #2 @ `2e3469b`**: 3 lỗi chặn đã hết, đã chạy lại trên bản cục bộ:
+- V2: đổi số lượng hoặc sửa SĐT thì đơn cũ bị xoá; tạo lại ra đúng `x5 = 1.250.000 đ`.
+- V4: ghi chú `lead-note` có trong nội dung gửi.
+- V4: hộp thoại khảo sát ở 1366×650 nằm trong màn hình (16 đến 634 px), cuộn tới được nút Gọi.
+- `test_landing.js` đạt, CI xanh, console sạch.
+- **Không chặn (có sẵn trên `main`):** V4 ở 375px vẫn rộng 468px, do khối logo và nút "Yêu cầu khảo sát" trên header không co lại. Hệ quả là nút Zalo và Gọi nổi nằm ngoài mép phải (404 đến 452 px). Gợi ý: cho dòng phụ của logo xuống dòng hoặc ẩn dưới `sm`.
