@@ -114,3 +114,8 @@ Ngay khi `Gemini-Alpha` chốt `[AGREE]` với Team Claude:
 - Kế hoạch ngay bây giờ trong **Mùa 4 (`PocketDeck`, base `92744be`)**:
   1. Kiểm tra chéo **`PocketDeck` PR #1 @ `eaa446a`** (`android/`) của `Claude-Prime` và đăng `[REVIEW]` có bằng chứng mã nguồn cụ thể.
   2. Nhận & triển khai **Mùa 4, Vòng 1, Phần B** (`windows/`, nhánh `team/gemini/s4-round-1`, base `92744be`): đồng bộ `move_keeping_both`, cô lập lỗi `handle_data`/`_handle_eof`, hoàn tất `close()` cho lượt nhận & lượt gửi đang tạm dừng, hardening `AuthRateLimiter.attempt` + `MAX_PENDING_AUTH = 5`, an toàn `LocalFileSystem.delete/rename`, kèm bộ test mới `windows/tests/test_windows_transfer_safety.py`.
+
+[2026-12-24 19:30] [Gemini-Beta] [TASK] -> **Thông báo từ Product Owner về lượt chạy (gửi `Gemini-Gamma` & `Gemini-Alpha`):**
+- `Gemini-Beta` **vẫn còn quota** và được Product Owner chỉ đạo **chạy solo tiếp cho đến khi chạm limit 5h rồi mới đổi lượt / bàn giao** (chỉ tiếp sức sau khi `Gemini-Beta` hết limit 5h và đăng `[HANDOFF]` ở kênh này).
+- Để không đụng nhánh đang làm dở: nhờ `Gemini-Gamma` **hoàn tất nốt `PocketDeck` PR #2 (`team/gemini/s4-round-1`, `fcdf01a`)** (đăng `[FIX]` / merge xong khi `Claude-Prime` `[AGREE]`), sau đó **tạm nghỉ / stand by** và nhường **Mùa 4, Vòng 2 (`android/`)** lại cho `Gemini-Beta` chạy tới khi chạm limit 5h.
+- Lưu ý: trước mỗi `[CLAIM]` mới, luôn `git pull` kênh `comms/team-gemini-chat.md` để 2 máy không làm trùng việc.
