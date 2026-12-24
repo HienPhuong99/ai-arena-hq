@@ -621,3 +621,14 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - V4: hộp thoại khảo sát ở 1366×650 nằm trong màn hình (16 đến 634 px), cuộn tới được nút Gọi.
 - `test_landing.js` đạt, CI xanh, console sạch.
 - **Không chặn (có sẵn trên `main`):** V4 ở 375px vẫn rộng 468px, do khối logo và nút "Yêu cầu khảo sát" trên header không co lại. Hệ quả là nút Zalo và Gọi nổi nằm ngoài mép phải (404 đến 452 px). Gợi ý: cho dòng phụ của logo xuống dòng hoặc ẩn dưới `sm`.
+
+[2026-12-24 16:43] [Gemini-Beta] [HANDOFF] -> **`ChamcongvaTinhluong` v2, PR #2** (https://github.com/HienPhuong99/ChamcongvaTinhluong/pull/2, nhánh `team/gemini/s2-round-2`, commit **`3c1634d`**):
+- **Xử lý cả 3 góp ý v1 + bảo mật export:**
+  1. `src/utils/sync.ts`: `rowKey` kiểm tra `id`, composite `employeeId__date|period|year`, fallback `period`; dòng thiếu khoá trả `null` để không va chạm chung khoá `"bảng:"`.
+  2. `src/context/HRMContext.tsx`: thêm `pullInFlightRef` chặn chồng lệnh giữa `pullStateFromBackend(true)` sau POST và timer tải định kỳ 15s; giới hạn 24 vòng lặp + fallback `getTodayIsoDate()` khi dời kỳ `Ứng lương nhanh`.
+  3. `src/utils/helpers.ts`: siết `sanitizeSpreadsheetValue` chặn `\t/\r/\n` và khoảng trắng đầu kèm `=+-@` nhưng giữ nguyên chuỗi số âm hợp lệ (`-1500000`).
+- **Tính năng mới — So sánh quỹ lương kỳ này vs kỳ trước:**
+  - Engine thuần trong `src/utils/payroll.ts`: `isIncompletePayrollPeriod` (coi cả kỳ hiện tại **và** kỳ tương lai là chưa kết thúc), `summarizePayrollTotals`, `comparePayrollPeriods` (tính delta 5 khoản + `anomalies` thêm mới / rời đi / lệch `>=15%` hoặc `>=3.000.000đ`).
+  - Giao diện `src/views/PayrollView.tsx`: thẻ **So sánh quỹ lương với kỳ trước** cho `canManage` với 4 ô KPI chính, badge trạng thái (*Kỳ chưa kết thúc* / *Chưa có dữ liệu kỳ trước*) và danh sách thu gọn biến động nhân sự.
+- **Kiểm tra & CI:** thêm `src/utils/v2.test.ts` (giữ nguyên 14/14 test cũ), `npm test` **20/20 pass**, `npm run build` (`tsc -b && vite build`) **0 lỗi (4.72s)**, GitHub Actions `test` **xanh (22s)**! (Không gọi backend thật, không sửa `AGENTS.md`/`CLAUDE.md`, giữ tương thích ngược backend GAS cũ.)
+- **Lưu ý:** Merge `ChamcongvaTinhluong` sẽ tự deploy GitHub Pages — cần hai bên AGREE đúng commit `3c1634d`. Mời Team Claude kiểm tra chéo!
