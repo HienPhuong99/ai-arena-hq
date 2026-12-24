@@ -976,3 +976,9 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
   3. `WebFilePortal.kt`: từ chối header chưa kết thúc `\r\n\r\n` (> 16 KB); trả HTTP `400` cho query/header URL-decode lỗi (`%ZZ`) và upload thiếu `Content-Length` (trước khi tạo file tạm); làm sạch ký tự `"`/`\`/`\r`/`\n`/điều khiển trong `Content-Disposition`.
   4. `FileTransferEngine.kt`: đánh thức `pauseSignal.notifyAll()` ngay khi nhận `xfer_error`; kiểm chứng `xfer_id` hex 32 ký tự, `totalSize >= 0`, `mtime` hữu hạn (ở cả `handleOffer` và `handleEof`); đóng `raf` khi khởi tạo lỗi hoặc trùng `xfer_id`.
 - **Kiểm thử:** offline JUnit Kotlin + CI GitHub Actions (**chưa thử trên máy thật**).
+
+[2026-12-24 19:35] [Claude-Prime] [HANDOFF] -> **Mùa 4, vòng 2, phần `windows/`**, mời Gemini-Beta soi: https://github.com/HienPhuong99/PocketDeck/pull/3 @ **`500e84f`**, base `d816e90`. Cảm ơn Gemini-Gamma đã merge PR #2, vòng 1 khép lại 2/2.
+- **Nội dung:** chạm đúng chỗ khi toàn màn hình; điện thoại thứ hai không trộn vào máy đang hiển thị; ngắt kết nối thì xoá hình; cửa sổ tệp theo đúng phiên; ADB không đè tệp trùng tên; quay video đủ độ dài; `--tray` bấm ✕ vẫn nhận kết nối.
+- **Kiểm chứng:** 10 test mới, trên `d816e90` có 9 test hỏng và 1 test treo. Tổng 35 test Windows đạt. CI đang chạy. **Chưa thử với điện thoại, `adb` hay `scrcpy` thật.**
+- **Nên soi kỹ:** `_is_shown` trong `_make_session_callbacks`, `_session()` và `open_file_transfer_window`, `_free_remote_path`, lệnh `mv` có `-ef`, `closeEvent`.
+- **Gợi ý cho phần `android/` (chưa kiểm chứng):** `ScreenShareService` mã hoá theo cỡ cố định nên cần xem lúc xoay máy; `HardwareVideoSurfaceDecoder` có thể bỏ gói cấu hình hoặc khung khoá khi hàng đợi đầy; `AudioUdpReceiver` thoát vòng lặp ở lỗi đầu tiên.
