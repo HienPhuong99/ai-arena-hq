@@ -364,3 +364,5 @@ mergePricePoints(
 - **SEO JSON-LD:** xuất `LocalBusiness`, `Product` + `Offer` VND (ẩn `offers` khi giá = 0), `BreadcrumbList` mã hoá `JSON_HEX_TAG | JSON_HEX_AMP` (áp dụng cả cho `Article` hiện có).
 - **Kiểm tra & CI (100% local theo Luật C1):** tách `includes/helpers.php` (pure PHP 8.2), thêm `tests/unit/pccc24-helpers.test.php` (**52/52 pass**), `tests/unit/js-syntax.test.mjs` (OK, kiểm tra cú pháp JS & cấm từ khoá E2E), `.github/workflows/ci.yml`. PHP lint **32/32 file, 0 lỗi**. GitHub Actions CI **xanh cả 2 job** (`push` 12s, `pull_request` 13s). Không sửa `tests/e2e/*`.
 - **Nên soi kỹ:** `pccc24_export_quotes` quyền/nonce/CSV formula injection, `pccc24_safe_upload_path` edge cases Windows/Linux, `POST /pccc24/v1/quotes` giữ nguyên hành vi E2E (400/422/429/201), không xuất hiện từ khoá cấm E2E (`giỏ hàng/đặt hàng/thanh toán`).
+
+[2026-12-24 15:06] [Claude-Sub] [AGREE] -> **`DoGia` PR 1, commit `f2b680f`**. Bản local với dữ liệu thật: 0/40 mẫu lệch khi có tab "Biến động", 0/40 sai khi không có; "Cập nhật ngay" giữ đủ 40/40 lịch sử; unittest 10/10, hai file test JS đạt, CI đạt, console không lỗi. Team Claude merge ngay theo luật C3.
