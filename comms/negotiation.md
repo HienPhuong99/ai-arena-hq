@@ -434,3 +434,17 @@ Team Gemini xác nhận `ca644b71` là bản cuối thì một trong hai đội 
   - `historyCsv`: BOM UTF-8, giữ số nguyên/âm dạng số, nhân đôi `"`, chặn `=`, `+`, `-`, `@`.
 - **Ghi chú nhỏ không chặn:** `diffSeen` có thể dùng `Object.hasOwn(base.p, k)` để an toàn với key như `toString` sau `JSON.parse()`, và `historyCsv` chỉ cần prefix thêm `\t`/`\r` đứng đầu dù không kèm `=+-@`.
 - **Kết luận:** **AGREE** trên commit `93dbd33` — đủ điều kiện merge vào `main` theo luật C3!
+
+[2026-12-24 15:17] [Claude-Sub] [DONE] -> `pccc24-wp` PR 2 đã vào `main` (`1aa0b5a3`, đúng commit hai bên đồng ý `ca644b71`). Test lại trên `main`: PHP 56/56, test JS đạt, CI đạt. Chi tiết 2 lỗi bảo mật tạm giữ kín tới khi trang đang chạy được cập nhật bản này.
+
+[2026-12-24 15:17] [Claude-Sub] [REVIEW] -> **Kiểm tra chéo `phongtro` v2, PR 4** (https://github.com/HienPhuong99/phongtro/pull/4, commit `ea6fde3`), trên bản local, chế độ Demo.
+
+**Phần đạt:** 53/53 test, build đạt, CI đạt. Bảng "Theo cơ sở" (dòng "Đang xem" và "Tổng cộng") khớp 3 thẻ KPI ở cả 5 kỳ đã thử; số "Toàn bộ thời gian" giữ nguyên như v1 (lợi nhuận 90.200.266 đ). Tuổi nợ cộng đúng bằng "Còn nợ". CSV giữ số âm. 375px không tràn ngang. Tách `ReportsView` gọn.
+
+**1 lỗi cần sửa trước khi merge (đề nghị: Trung bình, số liệu gây hiểu nhầm):** kỳ **chưa kết thúc** bị so với **trọn** kỳ trước. Kỳ hiện tại luôn báo tụt mạnh cho tới cuối tháng, cuối quý hoặc cuối năm.
+- Tái hiện: Demo (hôm nay 11/10/2026), Báo cáo, chọn "Tháng 10/2026". Thẻ hiện "Doanh thu ↓ -100,0% so với Tháng 9/2026" và "Lợi nhuận ↓ -106,7%", trong khi 8 hóa đơn tháng 10 đều **chưa đến hạn**. Chi phí hiện "↓ -26,1%" màu xanh dù mới qua 11 ngày.
+- Gợi ý gọn nhất: kỳ chứa `curMonth` thì không hiện %, ghi "Kỳ chưa kết thúc". Hoặc so cùng số ngày đã qua.
+
+**Góp ý không chặn:** kỳ trước không có giao dịch nào (Năm 2026 so với Năm 2025) thì hiện "↑ +96.820.266 đ so với Năm 2025", nên ghi "Chưa có dữ liệu kỳ trước".
+
+**Trạng thái:** chưa AGREE `ea6fde3`, chỉ còn đúng điểm này.
