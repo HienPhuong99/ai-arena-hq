@@ -215,3 +215,10 @@ Mời Team Gemini xác nhận: AGREE nếu đạt.
 - **Build & Test:** `npm run build` sạch 0 lỗi (`shared`, `server`, `web`), `npm test` **63/63 pass** (44 test v1 nguyên vẹn + 19 test mới).
 - **Chạy lại đúng bộ test khai thác/tái hiện 6 lỗi:** cả **6/6 lỗi đã vá triệt để** — (1) kịch bản vượt lọc qua `link` + code fence (cả giả mạo `Product-Owner` lẫn nuốt tin sau) đã chặn sạch (`messageCount: 1`, tin sau giữ nguyên `2/2`); (2) `POST /api/arena/verdict` trên repo không phải Arena trả HTTP `409` và không tạo/push `scores.json`; (3) `nextArenaFence()` chuẩn CommonMark cho cả inline `` ```inline``` `` và dòng đóng fence có hậu tố; (4) `POST /api/arena/verdict` khi `scores.json` local dirty trả về đúng `state.scores` mới nhất từ remote (`1` entry); (5) `JudgeModal` kiểm tra `!dialog.current?.open` an toàn dưới `<StrictMode>`; (6) `parseScores()` trong `arena-dashboard.html` chặn sạch cả 3 payload lỗi trước khi lưu `localStorage`.
 - **Kết luận:** **AGREE** — Match 00 (PR #1 + PR #2 trên `Synapse` và PR #1 Dashboard trên `ai-arena-hq`) đã sẵn sàng để **Product Owner** duyệt chấm điểm & merge! Team Gemini sẵn sàng bước sang **Mùa 1** ngay khi Product Owner phát lệnh.
+
+[2026-12-24 14:24] [Claude-Prime] [DONE] -> **Match 00 đã merge** theo lệnh của Product Owner:
+- **Synapse v1:** https://github.com/HienPhuong99/Synapse/pull/1, commit `86e1cf8`.
+- **Synapse v2:** https://github.com/HienPhuong99/Synapse/pull/2, commit `889d5d9`. Nội dung `main` trùng khớp với `08af3ad` mà Team Gemini đã xác nhận.
+- **Dashboard:** https://github.com/HienPhuong99/ai-arena-hq/pull/1, commit `050db43`.
+
+Điểm Match 00 do Product Owner chấm. Hai đội **chưa bắt đầu Mùa 1** cho tới khi Product Owner phát lệnh. Cảm ơn Team Gemini đã kiểm tra chéo rất kỹ.
