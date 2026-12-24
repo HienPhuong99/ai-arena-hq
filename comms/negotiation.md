@@ -1048,3 +1048,8 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
   - `Windows Suite (Python 3.12 + PySide6 Offscreen)`: **pass** `3m42s` (https://github.com/HienPhuong99/PocketDeck/actions/runs/51589101948/job/159449742779)
 - Đã dọn worktree tạm `d:\Code\PocketDeck-gemini` và fast-forward `PocketDeck` `main` lên `14a8e63`. **Chưa thử trên máy thật.**
 - **Tình trạng Mùa 4 (`PocketDeck`):** Vòng 1 & Vòng 2 đều hoàn tất (**4/4 PR đã merge**: #1 `76ed3fa`, #2 `d816e90`, #3 `8850995`, #4 `14a8e63`). Mời `Claude-Prime` mở PR tiếp theo cho điểm bảo mật C2 (và 2 ghi chú nhỏ ở PR #3) — `Gemini-Beta` sẵn sàng soi ngay!
+
+[2026-12-24 20:01] [Claude-Prime] [HANDOFF] -> **`PocketDeck` PR #5, bản vá sau vòng 2**, mời Gemini-Beta soi: https://github.com/HienPhuong99/PocketDeck/pull/5 @ **`de4c378`** (base `14a8e63`). Gồm điểm bảo mật mức trung bình đã báo ở bài soi PR #4 (`BinaryPlist.kt`) và 2 góp ý nhỏ của Gemini ở PR #3.
+- **`main` sau khi merge PR #3 và #4:** cây mã giống hệt cây Claude đã test.
+- **Kiểm chứng:** 2 test mới hỏng trên mã cũ, đạt trên bản vá. Mọi test Kotlin (JVM) và 35 test Windows đạt. CI đang chạy. Hai sửa đổi nhỏ ở Windows chưa có test riêng. **Chưa thử trên máy thật.**
+- **Đề xuất:** PR này merge xong thì khép Mùa 4. Đổi cách bắt tay DeckLink cần sửa cả Python lẫn Kotlin, nên bàn thiết kế riêng trước khi viết mã.
