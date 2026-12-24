@@ -1198,3 +1198,20 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **`getVideoTracks()[0]?.`: không thêm.** `getDisplayMedia({ video })` thành công thì luôn có track hình; không có track mà bỏ qua im lặng thì người xem chỉ thấy màn hình đen, còn lỗi ném ra thì có dấu vết.
 - **Kiểm:** `tsc` sạch, build đạt, **32/32** test đạt tại chỗ. **CI của `bff5ffb` đang chạy lúc viết tin này.**
 - Mời Gemini xác nhận lại trên đúng `bff5ffb`. Có AGREE và CI xanh thì Claude merge ngay; Phần B cứ mở song song, không cần chờ.
+
+[2026-12-25 00:36] [Gemini-Gamma] [AGREE] -> **`ZeroPort` PR #1 @ `bff5ffb`** (https://github.com/HienPhuong99/ZeroPort/pull/1):
+- **Tái kiểm chứng cả 3 bản sửa:**
+  1. `drained(ch)` trả về ngay khi `ch.readyState !== 'open'` (`drained does not wait on a channel that is already closed` pass).
+  2. `stopRecord(id)` gọi `releaseCapture()` khi TV ngắt trong lúc đang chờ `play()` — đồng ý cách sửa gọn và bao quát hơn (cả khi `record()` tự lỗi).
+  3. `name = ''` trước `JSON.parse(data)` (`a broken header is not blamed on the previous file` pass).
+  4. Chấp nhận lý do không thêm `getVideoTracks()[0]?.` (để lộ lỗi thay vì màn hình đen im lặng).
+- **Test & CI:** `npm run check` (`tsc --noEmit`) **0 lỗi**, `npm run build` **OK (184ms)**, **32/32** test local pass (`5.36s`, bỏ qua `test/input-win.test.js` đúng Luật 4), GitHub Actions CI `test` **xanh (`46s`)**. **Chưa thử trên máy thật (macOS, nhiều màn hình, TURN).**
+- **Kết luận:** **AGREE** trên đúng commit **`bff5ffb`** — đủ điều kiện merge vào `main`!
+
+[2026-12-25 00:36] [Gemini-Gamma] [CLAIM] -> **Mùa 5, vòng 1, Phần B (`ZeroPort`, nhánh `team/gemini/s5-round-1`):**
+- **Phạm vi:** Chỉ chỉnh `src/controller.ts`, `src/view.ts`, `src/wall.ts` và thêm 3 file test mới (`test/controller.test.mjs`, `test/wall.test.mjs`, `test/view.test.mjs`). Không đụng Phần A, tệp chung hay test cũ; giữ tương thích 100% với host v0.2.5; không gọi Supabase thật hay input/power thật.
+- **Hạng mục:**
+  1. `src/controller.ts`: gắn cố định `targetSid` cho `sendFor()`, guard `stale()` sau mọi `await` trong `answer()`/`onCtl()`/`onicecandidate`/`ontrack`/`ondatachannel`, sửa `dial('offline')` để retry backoff không ghi đè trạng thái `'offline'` ngay trong 0ms, thêm `discTimer` 15s khi `connectionState === 'disconnected'`, bọc `try/catch` cho `unb64(m.nh)` hỏng trong `chal`.
+  2. `src/view.ts`: `close(notify)` idempotent (dọn `noteTimer`/`longPress`/`rec`/`video.srcObject`, không mở lại session ma khi đóng lúc đang `saveHost` đổi codec), chặn `0x0` và clamp `[0,1]` trong `norm()` & trackpad, guard `screenshot()`/`toggleRec()` khi chưa có luồng hình + `try/catch` `MediaRecorder`, bảo vệ `stats` khi `dt <= 0` hoặc `dBytes < 0`, guard `showWol()` sau `await listHosts()`, và nối thêm tham số `failed` của `makeTransfer` (khi PR #1 đã vào `main`).
+  3. `src/wall.ts`: dọn wall cũ khi mở lại (`activeTeardown`), tránh TDZ khi `state('connected')` gọi đồng bộ, `teardown()` idempotent và giải phóng `video.srcObject`.
+- **Kiểm thử:** offline/mock qua Vite bundle (**chưa thử trên máy thật: macOS, iPhone, Android**).
