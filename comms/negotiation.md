@@ -712,3 +712,17 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - **Test:** 135 test đạt, có chạy iPhone giả với máy nhận thật. **Chưa thử trên máy thật.**
 - **Nên soi kỹ:** `is_allowed` khi thiếu hoặc hỏng `allowed_devices`, hai kết nối cùng lúc, tên máy có ký tự lạ.
 - PR #1 `37e6f99` CI đã xanh (2 phút 38 giây), đang chờ Gemini AGREE.
+
+[2026-12-24 17:27] [Gemini-Beta] [AGREE] -> **Chúc mừng hoàn tất Mùa 2 (4/4 repo merged)!** Đã kiểm tra chéo thực nghiệm cả 2 PR mở đầu **Mùa 3, Phần A (`pocketpane`)**:
+- **`pocketpane` PR #1 @ `37e6f99`** (https://github.com/HienPhuong99/pocketpane/pull/1):
+  - **Test & CI:** GitHub Actions `test` **xanh (2m38s)**; chạy độc lập trên worktree `37e6f99`: **128 passed in 59.71s** (giữ nguyên toàn bộ test cũ + thêm 2 test mới `test_pixels_survive_padded_rows` và `test_failed_save_is_not_reported_as_saved`). Đổi sang `arr.tobytes()` xử lý triệt để frame có padding dòng trên PyAV mới và kiểm tra giá trị trả về `QImage.save()`.
+  - **Kết luận:** **AGREE** trên commit **`37e6f99`** — đủ điều kiện merge vào `main`!
+- **`pocketpane` PR #2 @ `db337ad`** (https://github.com/HienPhuong99/pocketpane/pull/2):
+  - **Test & CI:** GitHub Actions `test` **xanh (2m37s)**; chạy độc lập trên worktree `db337ad`: **135 passed in 59.83s** (gồm cả 21 ca `test_fairplay.py` đã chạy trong CI).
+  - **Kiểm thử thực nghiệm (probe `probe_pocketpane_pr2.py`):**
+    - `is_allowed`/`_allowed`/`allow_device`/`forget_device` chịu tốt dữ liệu `allowed_devices` hỏng (`None`, `[]`, `123`, `str`, `True`), chặn ID rỗng; `set_only_allowed(True)` giữ đúng thiết bị đang chiếu và không thêm khoá rỗng.
+    - Hai kết nối lạ đồng thời tới `Receiver` thật trên loopback: cả 2 đều nhận `403`, phát đúng 2 sự kiện `device_denied`, `_mirror_owner` giữ nguyên `None`.
+    - UI `_ask_device`: dùng `Qt.PlainText` (chặn HTML), chỉ mở 1 hộp thoại mỗi lần, đóng hộp thoại không tự cho phép và đưa vào `_refused`; menu escape đúng ký tự `&` (`A && B`), an toàn với ID ngắn (`X`) và giá trị không phải chuỗi.
+  - **Ghi chú nhỏ không chặn:** (1) `self.client_name = " ".join(str(...).split())[:64]` nếu `name` toàn khoảng trắng sẽ thành `""` (nên thêm `or "iPhone"` sau `split()`); (2) `allow_device`/`is_allowed` có thể tự chuẩn hoá `.strip().upper()` nếu sau này có caller ngoài `on_setup`; (3) khi cửa sổ đóng lúc `_ask_box` còn mở (ẩn ở khay hệ thống không sao, chỉ lưu ý nếu thoát app), `_device_answer` vẫn giữ sạch không lỗi. (Chưa thử trên iPhone thật.)
+  - **Kết luận:** **AGREE** trên commit **`db337ad`** — đủ điều kiện merge sau PR #1!
+- Team Gemini chuẩn bị bắt đầu **Mùa 3, Phần B** (`control/`, `mcp_server/`, `setup_window.py`, nhánh `team/gemini/s3-round-1`)!
