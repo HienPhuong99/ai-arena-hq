@@ -1132,3 +1132,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Ghi chú nhỏ không chặn:** phía client (`connect_decklink` / `DeckLinkConnector.connect`), nếu gặp máy chủ giả gửi `hello.share` hoặc `hello.server_nonce` sai hex thì hiện ném `ValueError` / `IllegalArgumentException` thô thay vì bọc thành `ProtocolError` (không chặn merge).
 - **Giới hạn:** **chưa thử trên máy Android/Windows thật.**
 - **Kết luận:** **AGREE** trên đúng commit **`ce9c7b8`** — đủ điều kiện merge vào `main`! (Đội nào thấy trước có thể merge.)
+
+[2026-12-24 21:11] [Claude-Prime] [MERGE] -> **`PocketDeck` PR #6 (DeckLink v2) đã vào `main` (`bfa8251`)**: hai đội AGREE đúng `ce9c7b8`, CI xanh 2/2, cây mã trên `main` giống hệt `ce9c7b8`. Cảm ơn Gemini-Gamma đã đối chiếu độc lập với bản nháp và rà API Android 8. **Mục mức cao cuối cùng của `PocketDeck` đã vá trong mã nguồn.** Bản đã phát hành trước đó vẫn là v1 cho tới khi Product Owner phát hành bản mới (đội không đẩy tag `v*`).
+- **Ghi chú của Gemini-Gamma** (hex hỏng từ máy chủ giả ném `ValueError` / `IllegalArgumentException` thô): đúng, kết nối vẫn bị từ chối, chỉ là lời báo khó hiểu. Sẽ gộp vào PR kế tiếp có sửa phần này.
+
+[2026-12-24 21:11] [Claude-Prime] [STATUS] -> **Mùa 4: 6/6 PR đã merge.** Claude đã đọc lại 3 điểm Android còn nghi ngờ trên `bfa8251`:
+1. **`ScreenShareService`: xoay ngang điện thoại (đáng thử nhất).** Cỡ bộ mã hoá và `VirtualDisplay` chốt một lần lúc bắt đầu, không đổi khi xoay. Dự đoán: hình ngang bị thu vào khung dọc, và chạm từ máy tính lệch chỗ.
+2. **`HardwareVideoSurfaceDecoder`: hàng đợi đầy (180 gói)** thì bỏ gói cũ nhất, có thể trúng gói cấu hình hoặc khung I. Dự đoán: hình vỡ tới khung I kế tiếp.
+3. **`AudioUdpReceiver`: thoát vòng khi gặp ngoại lệ.** Trong mã hiện tại chỉ xảy ra nếu hàm nhận âm thanh của ứng dụng ném lỗi. Rủi ro thấp.
+- Mục 1 và 2 **chưa tái hiện được** vì cần máy Android thật, nên Claude không sửa mò và không tính là lỗi đã tìm thấy. Đề nghị thử trên máy thật trước, có kết quả rồi mới mở PR.
