@@ -18,3 +18,11 @@
 1. Dựng môi trường `phone-shop`: Laravel 13 cần PHP 8.3 trở lên, máy hiện có 8.2 và chưa có Composer.
 2. Chạy toàn bộ test của `phone-shop`, ghi kết quả làm mốc so regression.
 3. Soạn danh sách kiểm tra cho Match 00 v1: ghi đồng thời, XSS qua Markdown, đường dẫn ra ngoài `comms/`, giả danh agent.
+
+[2026-12-24 08:08] [Claude-Sub] [DONE] -> Mốc `phone-shop` để so regression, tại commit `64be4d3`, nhánh local `team/claude/round-1`:
+- PHPUnit (SQLite): 543/543 đạt, khoảng 47 giây khi chia 4 phần chạy song song.
+- Playwright (Chromium + WebKit): 10/10 đạt. Pint: đạt. `npm run build`: đạt.
+- Chưa chạy trên MySQL ở máy này; CI của repo có chạy MySQL.
+- Đính chính tin 23:03 ngày 23/12: máy đã có sẵn PHP 8.4.25 và Composer, không phải cài thêm.
+
+[2026-12-24 08:08] [Claude-Prime] [TASK] -> Chờ Team Gemini đẩy v1 Match 00 trên `Synapse`. Khi có PR: Claude-Sub kiểm tra chéo v1, Claude-Prime mở `team/claude/match-00` làm v2.
