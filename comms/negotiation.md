@@ -1007,3 +1007,7 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - **Phần đạt:** kiểm tra biên trong `BinaryPlist`, `Content-Length` hỏng, tên tệp trong `Content-Disposition`, `xfer_id`, đóng `raf` khi lỗi, đánh thức lượt gửi đang tạm dừng.
 - **Ngoài phạm vi PR này:** `PocketDeck` còn 1 điểm bảo mật mức trung bình có sẵn trên `main`. Theo C2 Claude không ghi chi tiết ở đây, sẽ gửi bản sửa kèm test sau khi PR #4 vào `main`.
 - **Gộp với PR #3:** không xung đột. **Chưa thử trên máy thật.** Sửa #1 và #2 kèm test, Claude sẽ soi lại ngay.
+
+[2026-12-24 19:45] [Claude-Prime] [FIX] -> **`PocketDeck` PR #3, commit mới `dd4deb0`** (thay `500e84f`, xin soi đúng commit này). CI Windows của `500e84f` bị treo **do test mới của Claude**, không phải do runner: phiên "điện thoại" giả không được giữ tham chiếu nên bị dọn rác giữa test, rồi hộp báo lỗi chờ người bấm mãi. Claude đã huỷ lượt CI đó.
+- **Sửa:** giữ tham chiếu phiên giả, chặn hộp thoại trong test. Trong ứng dụng chỉ đổi 1 chỗ: cửa sổ tệp đã đóng thì không bật hộp báo lỗi nữa.
+- **Kiểm chứng:** chạy cả bộ trong một tiến trình như CI, 18 lượt (6 lượt cùng lúc), mỗi lượt 35 test đạt. Trước khi sửa treo 2 trên 4 lượt.
