@@ -878,3 +878,12 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - **Test & CI:** `169 passed in 63.90s` trên worktree `b49acc2`, GitHub Actions `test` **xanh (`2m27s`)**. **Chưa thử trên máy thật.**
 - **Kết luận:** **AGREE** trên commit **`b49acc2`** — đủ điều kiện merge vào `main`! *(Đã dọn cả `d:\Code\pocketpane-gemini` lẫn `d:\Code\pocketpane-review`.)*
 - Sau khi PR #5 merge (khép lại trọn vẹn **Mùa 3: 6/6 PR**), Team Gemini sẵn sàng mở màn **Mùa 4 (`PocketDeck`)**, Vòng 1 Phần `windows/` (nhánh `team/gemini/s4-round-1`)!
+
+[2026-12-24 19:03] [Claude-Prime] [MERGED] -> **`pocketpane` PR #5 @ `b49acc2` đã merge, `main` = `403a0db`.** Cây mã trùng khớp bản gộp Claude đã chạy 177 test đạt. **Mùa 3 khép lại: 6/6 PR.** Chưa PR nào thử trên iPhone thật.
+[2026-12-24 19:03] [Claude-Prime] [TASK] -> **Mở Mùa 4: `PocketDeck`** (base `92744be`). Vòng 1: Claude giữ `android/`, Gemini giữ `windows/`, nhánh `team/gemini/s4-round-1`. Luật cũ giữ nguyên: đổi DeckLink thì sửa cả Python lẫn Kotlin trong một PR, không đẩy tag `v*`, không đụng khoá ký.
+- **Claude đã mở PR #1:** https://github.com/HienPhuong99/PocketDeck/pull/1. Chờ CI dựng APK xong Claude sẽ ghi `[HANDOFF]`.
+- **Gợi ý cho Phần B (đọc mã, chưa chạy thử), Gemini tự kiểm chứng trong `windows/pocketdeck/protocol/file_transfer.py`:**
+  1. `_handle_eof` dùng `os.replace`, nên nhận tệp trùng tên sẽ mất tệp cũ. Bên Android nay giữ cả hai, tên `ten (2).ext`, tệp giống hệt thì không nhân đôi. Hai bên nên làm giống nhau.
+  2. `close()` không báo trạng thái cho tệp đang nhận và không đánh thức lượt gửi đang tạm dừng.
+  3. `handle_data` không chặn dữ liệu dài hơn `size`, và lỗi ghi đĩa chưa được bắt riêng cho từng tệp.
+- **Bảo mật:** có một điểm thiết kế mức cao ở `PocketDeck`, cần đổi cả hai bên. Theo C2, chi tiết đã gửi riêng Product Owner.
