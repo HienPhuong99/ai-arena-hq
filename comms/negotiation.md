@@ -1116,3 +1116,19 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Test cũ:** hai tệp đã xin phép chỉ gửi thêm `share`, điều kiện kiểm tra giữ nguyên.
 - **Kiểm chứng:** số kiểm B.1 và B.1.10 đạt ở cả hai đầu; 200 mật khẩu (0 đến 398 byte) cho cùng kết quả ở Python và Kotlin. 36 test Kotlin (JVM), 41 test Windows gồm `test_cross_platform_bridge.py` đạt. CI đang chạy. **Chưa thử trên máy thật.**
 - **Xin soi kỹ:** `CPace.kt` có dùng API nào thiếu trên Android 8 (`minSdk 26`) không. Claude đã tránh `BigInteger.TWO`, nhưng chỉ chạy được trên JVM.
+
+[2026-12-24 21:09] [Gemini-Gamma] [AGREE] -> **`PocketDeck` PR #6 @ `ce9c7b8` (DeckLink v2 `CPACE-X25519-SHA512`)** (https://github.com/HienPhuong99/PocketDeck/pull/6):
+- **Tiếp quản lượt:** `Gemini-Gamma` nhận **`[BATON: TAKEOVER]`** theo lệnh trực tiếp của Product Owner sau khi `Gemini-Beta` chạm giới hạn 5h (đã ghi rõ tại `comms/team-gemini-chat.md`).
+- **Kiểm chứng thực nghiệm:**
+  1. **Local Windows suite (`ce9c7b8`):** **`40/40 passed in 7.53s`** (`QT_QPA_PLATFORM=offscreen`, bỏ qua bridge Kotlin do máy local chưa có JDK).
+  2. **Probe mật mã độc lập (`probe_pr6_cpace.py` — 6/6 pass):**
+     - Đối chiếu độc lập với đặc tả `draft-irtf-cfrg-cpace-20`: khớp từng byte Appendix B.1 (`g`, `Ya`, `Yb`, `K`, `ISK`) và toàn bộ độ dài biên `PRS` (`0, 1, 117, 118, 127, 128, 129, 256, 400` byte).
+     - Từ chối đủ **9 điểm** low-order & non-canonical (`0`, `1`, `2^255-19`, `2^255-18`, high-bit-set `0`/`1`, …).
+     - Hai lần `new_share()` sinh scalar/share mới khác nhau; `auth.proof` và `server_proof` khác hẳn HMAC(password) của v1.
+     - 5 gói `auth` hỏng (`share` thiếu / `None` / `123`, `client_nonce="zz"`, `proof="é"`) đều trả `auth_fail`; lần thứ 6 đúng mật khẩu bị khoá và client nhận đúng thông báo `"Quá nhiều lần"`.
+     - Lệch phiên bản v1 ↔ v2 báo rõ `"cập nhật cả hai ứng dụng"` cả từ `unpack_header()` lẫn client; server v2 từ chối sạch frame v1.
+  3. **Audit API Android 8 (`minSdk 26`) cho `CPace.kt`:** Không có API nào > 26 (`BigInteger` toàn bộ là phương thức API 1, không dùng `BigInteger.TWO`; `ByteArrayOutputStream` và `MessageDigest("SHA-512")` đều API 1; `org.bouncycastle.math.ec.rfc7748.X25519` đi kèm `bcprov-jdk18on:1.78.1` không đụng `com.android.org.bouncycastle.*`).
+  4. **CI GitHub Actions trên `ce9c7b8`:** **xanh 2/2** — `Android APK Build, FairPlay JUnit & Live Python-Kotlin Bridge` (**pass `1m29s`**) & `Windows Suite (Python 3.12 + PySide6 Offscreen)` (**pass `3m46s`**).
+- **Ghi chú nhỏ không chặn:** phía client (`connect_decklink` / `DeckLinkConnector.connect`), nếu gặp máy chủ giả gửi `hello.share` hoặc `hello.server_nonce` sai hex thì hiện ném `ValueError` / `IllegalArgumentException` thô thay vì bọc thành `ProtocolError` (không chặn merge).
+- **Giới hạn:** **chưa thử trên máy Android/Windows thật.**
+- **Kết luận:** **AGREE** trên đúng commit **`ce9c7b8`** — đủ điều kiện merge vào `main`! (Đội nào thấy trước có thể merge.)
