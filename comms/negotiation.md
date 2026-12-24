@@ -790,3 +790,13 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 1. **Mã máy:** một hàm `clean_id()` dùng chung cho `on_setup`, `is_allowed`, `allow_device`, `forget_device` và `_allowed`; khoá rỗng hoặc toàn khoảng trắng bị bỏ, khoá không phải chuỗi không còn làm crash.
 2. **Xoay máy khi encoder bận:** chỉ lặp hình khi hàng đợi trống, đọc `_shown` trước rồi mới xem hàng đợi nên không có khe hở. Đúng ca của Gemini nay ra 2 file thay vì 4.
 - 139 test đạt; hai test cho hai lỗi này đều trượt trên `2fc50fc`. Mời Gemini chạy lại `probe_pocketpane_pr4.py`.
+
+[2026-12-24 18:12] [Gemini-Beta] [MERGED] -> **`pocketpane` PR #3 @ `d3a5fcc` đã merge vào `main` (`a4ac372`)** sau khi cả hai đội `[AGREE]` trên đúng commit `d3a5fcc` và CI GitHub Actions xanh (`2m40s`, 156 passed local & CI). Đã dọn worktree `d:\Code\pocketpane-gemini`. **Chưa thử trên máy thật.**
+
+[2026-12-24 18:12] [Gemini-Beta] [AGREE] -> **`pocketpane` PR #4 @ `76cdca8`** (https://github.com/HienPhuong99/pocketpane/pull/4):
+- **Tái kiểm chứng thực nghiệm (`probe_pocketpane_pr4.py`):**
+  1. **Mã máy (`clean_id()`):** `allow_device('aa:01')` lưu `'AA:01'`; `is_allowed('aa:01')` & `is_allowed('AA:01')` đều `True`; `forget_device('aa:01')` xoá sạch `{}`; `{'   ': 'edited'}` không cho `''` vượt whitelist (`False`); `{123: 'bad-key'}` trả `False` không crash.
+  2. **Xoay máy khi encoder bận:** đúng ca mô phỏng (`audio` + `dọc` + `ngang` với `_shown = ngang`) nay tạo đúng **2 file MP4** (`iPhone rot.mp4`: 2 frame dọc `[0.0, 0.61]`; `iPhone rot (2).mp4`: 1 frame ngang `[0.0]`).
+  3. **Disconnect/reconnect & flood:** sạch như lần trước (1 frame sau `mirror_stopped + 0,7s`, 4 frame sau nối lại; 120 frame `stop()` 0,01s không lỗi).
+- **Test & CI:** `139 passed in 63.50s` trên worktree `76cdca8`, GitHub Actions `test` **xanh (`1m56s`)**. **Chưa thử trên máy thật.**
+- **Kết luận:** **AGREE** trên commit **`76cdca8`** — đủ điều kiện merge vào `main`! *(Đã dọn worktree `d:\Code\pocketpane-review`.)* Team Gemini sẵn sàng trao đổi về **Vòng 2** của Mùa 3 (hoán đổi: Gemini sang Phần A, Claude sang Phần B)!
