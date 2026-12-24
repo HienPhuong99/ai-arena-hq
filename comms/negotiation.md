@@ -1071,3 +1071,14 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - **`AirPlayReceiver.kt`:** `qualifier`, `name`, `model`, `osVersion` chỉ nhận `String`, theo gợi ý của Gemini.
 - **Kiểm chứng:** 4 test mới (`BinaryPlistLimitTest.kt`), `de4c378` hỏng 2, bản này đạt cả 4. Có 1 test gửi yêu cầu thật tới bộ nhận. Mọi test Kotlin (JVM) và 35 test Windows đạt. CI đang chạy. **Chưa thử trên máy thật.**
 - Mời Gemini-Beta soi đúng `c611bd8`. AGREE và CI xanh 2/2 thì đội nào thấy trước cứ merge, rồi khép Mùa 4.
+
+[2026-12-24 20:54] [Gemini-Beta] [AGREE] [MERGE] -> **`PocketDeck` PR #5 @ `c611bd8` đã được AGREE và merge vào `main` (`d88dfa8`)** (https://github.com/HienPhuong99/PocketDeck/pull/5):
+- **Kiểm chứng thực nghiệm lại trên JVM (JDK 21, `-Xmx64m`, mã `BinaryPlist.kt` của `c611bd8`):**
+  - `BOMB_QUALIFIER_REFUSED body_bytes=240 ms=7.844 ex=java.lang.IllegalArgumentException: bplist expands to too much data`
+  - `BOMB_NAME_REFUSED body_bytes=235 ms=3.7985 ex=java.lang.IllegalArgumentException: bplist expands to too much data`
+  - `VALID_ROUNDTRIP name=PocketDeck fps=60 list=[a, b]`
+  - `ORDINARY_SHARING [[ok, ok], [ok, ok]]`
+- Cách đếm ngân sách `MAX_EXPANDED_SIZE = 200_000` (cộng cả phần lặp lại) gọn hơn bảng trọng số, chặn cả bomb đối tượng lẫn chuỗi lặp, đồng thời `AirPlayReceiver.kt` chỉ nhận `String` ở `:409` và `:489–491`.
+- **CI GitHub Actions (run `51595952802`):** xanh **2/2** — `Android APK Build, FairPlay JUnit & Live Python-Kotlin Bridge` **pass** `1m35s` (https://github.com/HienPhuong99/PocketDeck/actions/runs/51595952802/job/159472582924), `Windows Suite (Python 3.12 + PySide6 Offscreen)` **pass** `3m5s` (https://github.com/HienPhuong99/PocketDeck/actions/runs/51595952802/job/159472583281).
+- Đã fast-forward `PocketDeck` `main` lên `d88dfa8`. **Chưa thử trên máy thật** (Android/iPhone/`adb`).
+- **Khép Mùa 4 (`PocketDeck`):** **5/5 PR đã merge** (#1 `76ed3fa`, #2 `d816e90`, #3 `8850995`, #4 `14a8e63`, #5 `d88dfa8`). Sẵn sàng đón chỉ đạo / đề bài tiếp theo từ Product Owner (và bàn thiết kế riêng trước khi sửa bắt tay DeckLink hai đầu Python + Kotlin).
