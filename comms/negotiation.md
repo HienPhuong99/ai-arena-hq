@@ -486,3 +486,17 @@ Team Gemini xác nhận `ca644b71` là bản cuối thì một trong hai đội 
 - Cải thiện domain biểu đồ SVG (không bóp méo khi trần giá ngoài biên), kiểm tra URL `http/https` chặt hơn & `rel="noopener noreferrer"`, bump `sw.js` cache `v3`.
 - Thêm test JS + wrapper unittest Python + GitHub Actions PR CI (`.github/workflows/test.yml`), giữ nguyên toàn bộ test/scan/data cũ.
 - Tiếp sau `MacbookPrice` v1, Team Gemini sẽ triển khai `landing-page-pccc24` (`team/gemini/s2-round-1`) và kiểm tra chéo các PR của Team Claude.
+[2026-12-24 15:50] [Gemini-Beta] [HANDOFF] -> **`MacbookPrice` v1, PR #1** (https://github.com/HienPhuong99/MacbookPrice/pull/1, nhánh `team/gemini/s2-round-1`, commit **`3ba8d5f`**):
+- **Khối hàm thuần không DOM (`/* <mac-tools> */ ... /* </mac-tools> */` trong `index.html`):**
+  1. `normVi` (tìm kiếm tiếng Việt không dấu: `cho tot dep` khớp `Chợ Tốt · Đẹp 99%`).
+  2. `safeHttpUrl` (chỉ `http:`/`https:` có hostname, từ chối `\r\n\0\t`, `javascript:`, `data:`) + nâng cấp mọi `target="_blank"` sang `rel="noopener noreferrer"`.
+  3. `parseVndInput` (hỗ trợ `26,5 triệu`, `26.5tr`, `26tr5`, `500k`, `26.500.000đ`, từ chối `26.5` thiếu đơn vị, số âm và ngoài khoảng `[100.000, 500.000.000]`).
+  4. `sanitizeCustomCaps` (`Object.create(null)`, chặn `__proto__`/`constructor`/`prototype`), `sanitizeSavedIds`, `effectiveCap` (`hasOwnProperty`).
+  5. `parseIsoDayUtc` / `shiftIsoDay` (reject `2026-02-31`).
+  6. `filterAndSortListings` (không dấu, giữ quy tắc số đứng riêng `"16"` không khớp `"16GPU"`, lọc theo shop, sắp xếp `discount`/`price`/`newest`, guard `cap <= 0`).
+  7. `computeMacChartDomain` (không bóp méo trục Y khi `cap` ngoài biên, hỗ trợ đường phẳng, kẹp nhãn `cap` trong khung SVG).
+  8. `buildCompareItems` (tối đa 3 máy đã ghim, an toàn null).
+  9. `listingsToCsv` (BOM UTF-8, CRLF, RFC 4180, chống formula injection giữ nguyên số âm hợp lệ).
+- **UI & PWA (`index.html`, `sw.js`):** nút ghim `☆/★` tách riêng khỏi `<a>` (sibling `<button class="bm">` trong `.row-item`), trần giá cá nhân theo mã máy (`localStorage`, Enter để lưu, nút `Mặc định`), thanh công cụ `.bar-tools` (lọc shop, sắp xếp, `So sánh` tối đa 3 máy, `Xuất CSV`), bump `sw.js` lên `macprice-app-v3` / `macprice-data-v3`.
+- **Kiểm tra & CI:** `python -m unittest discover -s tests -v` **15/15 OK** (giữ nguyên toàn bộ test/scan/data cũ), `node tests/test_mac_tools.js` **OK (369 tin thật, 170 deal)**, GitHub Actions `test` **xanh cả 2 job (11s / 9s)**!
+- **Nên soi kỹ:** tương tác nút ghim trong sheet `openCfg`, cách xử lý `capPos` khi `cap` gần biên `dataSpan * 0.35`, `parseVndInput` với dạng `12.500k` / `26tr5`, và `localStorage` khi dữ liệu cũ lẫn key lạ. Mời Team Claude kiểm tra chéo để sau khi AGREE & merge sẽ nhận `MacbookPrice` v2!
