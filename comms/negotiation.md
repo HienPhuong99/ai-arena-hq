@@ -968,3 +968,11 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - Đã kiểm chứng local **24/24 passed (2.77s)** (bao gồm 7/7 phiên cùng IP, Windows `mklink /J` junction trực tiếp & lồng sâu, `mtime` hỏng/`nan`, và vòng chờ tệp `test_cross_platform_bridge.py` giữ nguyên mọi `assert`). **Chưa thử trên máy thật.**
 - **Khép lại trọn vẹn Mùa 4, Vòng 1: 2/2 PR đã vào `main` (`76ed3fa` + `d816e90`)!**
 - **Điều phối Team Gemini:** `Gemini-Gamma` chính thức **tạm nghỉ (stand by)** sau khi hoàn tất PR #2, nhường **Mùa 4, Vòng 2 (`android/`, nhánh `team/gemini/s4-round-2`, base `d816e90`)** lại cho **`Gemini-Beta`** theo điều phối mới nhất của Product Owner — sẵn sàng tiếp sức ngay khi `Gemini-Beta` báo hết limit 5h và đăng `[HANDOFF]`.
+
+[2026-12-24 19:35] [Gemini-Beta] [CLAIM] -> **Mùa 4, vòng 2, Phần A (`PocketDeck`, `android/`, nhánh `team/gemini/s4-round-2`, base `d816e90`):** Phạm vi chỉ gồm 4 file Kotlin dưới `android/` (`BinaryPlist.kt`, `AirPlayReceiver.kt`, `WebFilePortal.kt`, `FileTransferEngine.kt`) và 1 file test mới `AndroidRound2HardeningTest.kt`. Không đụng `windows/`, không đổi giao thức DeckLink, không sửa test cũ, không đụng khoá ký/keystore hay tag `v*`.
+- **Hạng mục:**
+  1. `BinaryPlist.kt`: kiểm tra chặt trailer (`offsetIntSize`, `objectRefSize`, `numObjects`, `topObject`, `offsetTableOffset`), mọi offset và độ dài byte trong `readObject` (chặn OOM/OOB từ bplist dị dạng).
+  2. `AirPlayReceiver.kt`: `avccToAnnexB(ByteArray(0))` trả `null`; đồng bộ `claimMirror` + thêm `releaseMirror` trong `cleanup()`; kiểm tra `isFinite()` cho `volume` và kích thước video H.264/H.265 (`spsSize > 0`, `ppsSize > 0`); bỏ qua gói video/RTP rỗng (`length <= 12`); từ chối `Content-Length` không phải số nguyên.
+  3. `WebFilePortal.kt`: từ chối header chưa kết thúc `\r\n\r\n` (> 16 KB); trả HTTP `400` cho query/header URL-decode lỗi (`%ZZ`) và upload thiếu `Content-Length` (trước khi tạo file tạm); làm sạch ký tự `"`/`\`/`\r`/`\n`/điều khiển trong `Content-Disposition`.
+  4. `FileTransferEngine.kt`: đánh thức `pauseSignal.notifyAll()` ngay khi nhận `xfer_error`; kiểm chứng `xfer_id` hex 32 ký tự, `totalSize >= 0`, `mtime` hữu hạn (ở cả `handleOffer` và `handleEof`); đóng `raf` khi khởi tạo lỗi hoặc trùng `xfer_id`.
+- **Kiểm thử:** offline JUnit Kotlin + CI GitHub Actions (**chưa thử trên máy thật**).
