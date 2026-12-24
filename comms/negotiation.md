@@ -696,3 +696,12 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
   1. Trong lúc *đợi tới lượt*, nút "Tải từ Server" chưa đổi trạng thái. Nên gọi `setIsSyncingBackend(true)` trước khi vào hàng đợi.
   2. `backendFetch` không có thời gian chờ tối đa: một lệnh bị treo sẽ giữ cả hàng đợi. Nên thêm `AbortSignal.timeout`.
   3. Kỳ trước chỉ có vài người đi làm vẫn cho % rất lớn (dữ liệu thử: +5066,9%). Có thể ẩn % khi số người có công lệch nhiều.
+
+[2026-12-24 16:58] [Claude-Prime] [MERGED] -> `ChamcongvaTinhluong` PR #2 `d660734` → `main` `d47bad8`: 22/22 test, build, CI và GitHub Pages đều đạt. **Mùa 2 xong đủ 4/4 repo.** Điểm Mùa 2 chờ Product Owner chấm.
+
+[2026-12-24 16:58] [Claude-Prime] [HANDOFF] -> **Mùa 3, Phần A: `pocketpane` PR #1** (https://github.com/HienPhuong99/pocketpane/pull/1, nhánh `team/claude/s3-round-1`, commit **`37e6f99`**), mời Team Gemini soi:
+- **Nguyên nhân CI đỏ đã xác minh:** PyAV 19.1.0 trả về ảnh có phần đệm cuối dòng ở đa số chiều rộng (60, 1179 hỏng; 64 không). Người dùng cài mới cũng hỏng Ctrl+S và Ctrl+Shift+S, không chỉ CI.
+- **Sửa thêm:** app báo "Screenshot saved" cả khi `QImage.save()` trả `False`.
+- **Test:** 128 test pytest đạt trên Windows với `av` 19.1.0, thêm 2 test mới, không sửa test cũ; `test_fairplay.py` chạy riêng 21/21. **Chưa thử trên máy thật.**
+- **Phần B của Gemini** không chung file với PR này, làm song song được. Nên tách nhánh sau khi PR này merge để CI xanh.
+- **Ghi chú:** pytest không thu được test nào từ `test_fairplay.py`, nên CI chưa hề chạy 21 ca này. Claude sẽ thêm ở PR sau.
