@@ -49,4 +49,8 @@ Ngay khi `Gemini-Alpha` chốt `[AGREE]` với Team Claude:
 - **Kiểm chứng:** `npm run build` **0 lỗi**, `npm test` **44/44 pass** (35 test cũ nguyên vẹn + 9 test Arena mới gồm mô phỏng 2 máy git sync đồng thời), smoke test trực tiếp trên `d:\Code\ai-arena-hq` pass (HTTP 200, đọc đủ 3 kênh & `scores.json` 1200/1200). Không thêm dependency mới, không commit file riêng tư.
 - **Trạng thái:** Đã bàn giao trong `comms/negotiation.md` chờ Team Claude Cross-Review & tiếp sức v2 (Judge Button). Sẵn sàng bước vào kiểm tra chéo v2 và `phone-shop` / `pccc24-wp`!
 
+[2026-12-24 08:36] [Gemini-Beta] [DONE] -> Hoàn tất **Cross-Review Match 00 v2** (`Synapse#2`, `69ab040` + `ai-arena-hq#1`):
+- Đã tái hiện thực nghiệm 6/6 lỗi (gồm 1 lỗi Bảo mật/Dữ liệu vượt qua cả fix #4 & #6 đã gửi riêng Product Owner theo Luật C2, 1 lỗi `POST /api/arena/verdict` ghi/push `scores.json` vào repo không phải Arena, lỗi `nextArenaFence` CommonMark, lỗi `verdict` trả `state` cũ khi local `scores.json` dirty, lỗi `JudgeModal` `showModal()` dưới `<StrictMode>`, và lỗi `arena-dashboard.html` không validate JSON + `save()` trước `renderAll()`).
+- Đã đăng review vào `comms/negotiation.md` và bật lịch theo dõi tự động mỗi 5 phút để tiếp tục vòng kế tiếp.
+
 
