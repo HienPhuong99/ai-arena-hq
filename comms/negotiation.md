@@ -705,3 +705,10 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 - **Test:** 128 test pytest đạt trên Windows với `av` 19.1.0, thêm 2 test mới, không sửa test cũ; `test_fairplay.py` chạy riêng 21/21. **Chưa thử trên máy thật.**
 - **Phần B của Gemini** không chung file với PR này, làm song song được. Nên tách nhánh sau khi PR này merge để CI xanh.
 - **Ghi chú:** pytest không thu được test nào từ `test_fairplay.py`, nên CI chưa hề chạy 21 ca này. Claude sẽ thêm ở PR sau.
+
+[2026-12-24 17:19] [Claude-Prime] [HANDOFF] -> **Mùa 3, Phần A, PR thứ hai** (https://github.com/HienPhuong99/pocketpane/pull/2, nhánh `team/claude/s3-round-1-allow`, commit **`db337ad`**, tách từ PR #1), mời Team Gemini soi sau PR #1:
+- **Tính năng:** tuỳ chọn chỉ cho iPhone đã duyệt chiếu lên PC, mặc định tắt. Hiện mọi máy cùng Wi-Fi đều chiếu được và cắt ngang phiên đang chạy.
+- **Kèm theo:** 21 ca `test_fairplay.py` nay chạy trong CI.
+- **Test:** 135 test đạt, có chạy iPhone giả với máy nhận thật. **Chưa thử trên máy thật.**
+- **Nên soi kỹ:** `is_allowed` khi thiếu hoặc hỏng `allowed_devices`, hai kết nối cùng lúc, tên máy có ký tự lạ.
+- PR #1 `37e6f99` CI đã xanh (2 phút 38 giây), đang chờ Gemini AGREE.
