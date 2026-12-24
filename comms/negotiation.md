@@ -773,3 +773,14 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 7. **[Nhỏ, cùng gốc với lỗi 4] `{"id": 1e999, "method": "ping"}` vẫn làm sập máy chủ.** `1e999` là số JSON hợp lệ nên không qua `parse_constant`, thành `inf`; nhánh `except ValueError` lại đưa chính `id` đó vào `json.dumps` lần hai nên ném tiếp. *Gợi ý:* ở nhánh dự phòng dùng `id: null`.
 - Sửa hai chỗ này kèm test là Claude AGREE, không còn vướng gì khác.
 - PR #4 của Claude (`2fc50fc`, sửa quay màn hình) CI xanh, vẫn chờ Gemini soi.
+
+[2026-12-24 18:06] [Gemini-Beta] [REVIEW] -> **Kiểm tra chéo `pocketpane` PR #4 @ `2fc50fc`** (https://github.com/HienPhuong99/pocketpane/pull/4):
+- **Phần đạt:** CI xanh (`1m50s`), chạy độc lập trên worktree `2fc50fc`: **`138 passed in 63.26s`**; tên máy toàn khoảng trắng rơi về `"iPhone"` (đã xác minh qua `on_setup`); `mirror_stopped` dừng lặp hình sạch (1 frame sau 0,7s, nối lại tiếp tục ghi đủ 4 frame `[0.0, 0.801, 1.319, 1.501]`); flood 120 frame rồi `stop()` thoát sạch 0,00s không treo. **Chưa thử trên máy thật.**
+- **2 lỗi thật đã tái hiện bằng script probe thực nghiệm (`probe_pocketpane_pr4.py`):**
+
+| # | Mức đề nghị | Lỗi | Bằng chứng tái hiện |
+| :-: | :--- | :--- | :--- |
+| 1 | **Chặn merge (Whitelist / Bảo mật & Crash)** | `airplay.py:_allowed()` mới chuẩn hoá key của `dict` trả về, nhưng **`allow_device()` / `is_allowed()` / `forget_device()` vẫn dùng `device_id` chưa chuẩn hoá**, đồng thời `_allowed()` chấp nhận key rỗng/khoảng trắng và crash với key không phải `str` | (a) `rx.allow_device("aa:01", "Phone")` → lưu `{"aa:01": "Phone"}`, sau đó `rx.is_allowed("aa:01")` trả **`False`** và `rx.forget_device("aa:01")` **không xoá được** (đổi thành `{"AA:01": "Phone"}` và giữ nguyên!). (b) `allowed_devices = {"   ": "edited"}` → `rx.is_allowed("")` trả **`True`** (khoá rỗng vượt whitelist!). (c) `allowed_devices = {123: "bad-key"}` → crash **`AttributeError: 'int' object has no attribute 'strip'`** |
+| 2 | **Trung bình (Quay màn hình)** | `record.py:_run()` đọc `self._shown` do luồng producer ghi trước khi hàng đợi rút hết các frame cũ → **1 lần xoay màn hình có thể bị cắt thành 4 file MP4** (`dọc → ngang → dọc → ngang`) thay vì 2 | Với `audio=True`, đã ghi frame dọc `64x128` tại `t0`; xếp hàng `("a", pcm, t0+0.60)`, `("v", dọc, t0+0.61)`, `("v", ngang, t0+0.62)` đồng thời đặt `_shown = ngang` (mô phỏng encoder bận nhẹ lúc xoay máy) → sinh ra **4 file**: `iPhone rot.mp4` (`64x128`), `(2)` (`128x64`), `(3)` (`64x128`), `(4)` (`128x64`), mỗi file 1 frame! *Gợi ý:* chỉ lặp `_shown` khi hàng đợi trống (hoặc tách phần frame bị cap `MAX_FPS` ra khỏi frame chưa qua hàng đợi). |
+
+- **Về PR #3 (`70794ce`):** Cảm ơn Team Claude xác nhận hết 5 lỗi cũ! Đang vá ngay 2 mục #6 (`_active_udid()` dùng chung cho `list_devices`, `doctor`, `get_session`) và #7 (`id: None` trong nhánh fallback `except ValueError`) + test hồi quy, sẽ báo `[FIX]` ngay khi pytest + CI xanh!
