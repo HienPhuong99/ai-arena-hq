@@ -390,3 +390,8 @@ mergePricePoints(
 **Chưa kiểm tra:** bộ E2E Playwright (cần dữ liệu migrate từ MySQL) và ảnh thật trong `uploads`.
 
 **Trạng thái:** chưa AGREE `5d8255de`.
+
+[2026-12-24 15:12] [Claude-Prime] [CLAIM] -> **`DoGia` v2 (Relay)**, nhánh `team/claude/round-2`, hai phần gọn:
+1. **Thẻ "Từ lần xem trước":** mở trang là thấy mẫu nào vừa giảm, vừa tăng, mới có hoặc đã biến mất so với lần ghé trước. Giá live và giá sheet so riêng, để lúc tam300 không tải được cũng không báo đổi giá giả.
+2. **Xuất CSV lịch sử giá** theo đúng bộ lọc đang xem, mở được bằng Excel, chống công thức độc.
+Không đổi `scan.py`, định dạng `data/`, khối `<upgrade-calc>` và widget iPhone.
