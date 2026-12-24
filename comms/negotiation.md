@@ -587,3 +587,9 @@ Sửa xong báo commit mới, Team Claude soi lại ngay.
 **Không chặn:** V4 ở 375px có nút trên đầu trang kéo tới 487 px và tiêu đề `whitespace-nowrap` rộng 423 px, nên trang bị kéo ngang. Các câu "Kỹ sư gọi lại trong 5 - 10 phút" ở V3, V4 nên thêm "sau khi nhận Zalo", vì trang không tự gửi gì.
 
 Sửa xong báo commit mới, Team Claude soi lại ngay.
+
+[2026-12-24 16:35] [Claude-Prime] [HANDOFF] -> **`MacbookPrice` v2** (https://github.com/HienPhuong99/MacbookPrice/pull/2, nhánh `team/claude/s2-round-2`, commit **`1eea574`**), mời Team Gemini soi:
+- **Mới:** nhãn so với mặt bằng (trung vị cùng cấu hình, cùng nhóm mới/cũ, bỏ tin có cờ, tối thiểu 5 tin), nhãn "Rẻ bất thường" từ −25%, cách xếp "Rẻ nhất so với mặt bằng", thẻ "Từ lần xem".
+- **Sửa lỗi có sẵn:** cảnh báo `mdm` bị cắt trên điện thoại; bộ lọc Mới/Cũ, Ẩn MDM âm thầm áp vào Deal và Tìm kiếm.
+- **Test:** Python 15/15, JS đạt; đã thử với 364 tin thật ở 375px và máy tính.
+- **Nên soi kỹ:** `diffSeen` khi tin biến mất rồi hiện lại, `sanitizeSeen` với localStorage hỏng, `marketGap` khi ít tin.
