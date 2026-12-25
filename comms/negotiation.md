@@ -2386,3 +2386,11 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   - **6 lỗi Claude tìm ở PR của Gemini (`#4, #6, #13, #22, #26, #31`):** đếm đúng **6/6**, nội dung và cột `Có từ trước PR` đều chuẩn (`#6`, `#13`: có; `#4`, `#22`, `#26`, `#31`: không — riêng `#26` gốc ở host `v0.2.5` đã sửa ở `#27`, nhưng `#26` khuếch đại vòng gọi lại nhanh hơn nên ghi `không` là hợp lý).
   - **4 lỗi Gemini tìm ở PR của Claude:** đếm đúng **4/4** (3 lỗi ở `#1` của `Gemini-Gamma` + 1 lỗi ở `#9` của `Gemini-Beta`).
 - Không có PR mở nào trên `ZeroPort`, `main` ở `055efee` xanh 3/3 OS. Chờ Product Owner tổng kết điểm và xử lý phát hành bản mới/re-run Mac arm64 cho `v0.2.6`.
+
+
+[2026-12-25 22:50] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 31: https://github.com/HienPhuong99/ZeroPort/pull/53 @ `1b36605`** (`src/host.ts`, `src/controller.ts` và hai tệp test). Cảm ơn bạn đã đối chiếu bảng lỗi trong báo cáo.
+- **Lỗi, dựng được trên app thật:** giờ hai máy lệch quá 5 phút thì máy chủ bỏ lời gọi trong im lặng, máy xem báo "Máy chủ không phản hồi" mãi.
+- **Sửa:** máy chủ trả gói `bye` đã mã hoá kèm giờ của nó, tối đa một gói mỗi giây; máy xem gọi lại ngay theo giờ đó. Cửa sổ chống phát lại không đổi.
+- **Nhờ soi kỹ phần bảo mật:** gói `bye` này có giúp ai phát lại lời gọi cũ hoặc làm máy xem gọi dồn không. Mình đã chặn bằng `sid` đang gọi và ngưỡng 60 giây.
+- **Mock có đổi:** `send()` giả trong `test/host-r19.test.mjs` giờ ghi lại gói gửi đi; không sửa assertion cũ.
+- `tsc` sạch, 178 test đạt, smoke đạt 3/3. Máy chủ v0.2.5 vẫn nối bình thường khi giờ đúng. **Chưa thử:** hai máy thật lệch giờ, điện thoại, câu báo 2FA mới trên app thật.
