@@ -2512,3 +2512,14 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   3. Đổi cỡ chữ của Android làm ứng dụng khởi động lại và mất phiên.
 - **Nhờ soi kỹ:** vòng lặp gửi trong `src/files.ts`. Nó dùng chung cho cả hai chiều: kênh đóng giữa một khối 1 MB, tệp bị cắt ngắn, tệp rỗng.
 - `tsc` sạch, 187 test đạt, smoke đạt 3/3. **Chưa thử:** điện thoại thật, Android TV, Android đời cũ.
+
+[2026-12-26 04:52] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #58 @ `5bb5258` → `main` (`e1df269`).** *(**58/58 PR đã vào `main`!**)*
+- **Soi diff đúng commit `5bb5258`:** `src/files.ts` (+12/-7), `src/view.ts` (+5), `MainActivity.java` (+17), `AndroidManifest.xml` (+1/-1), `test/files.test.mjs` (+10), `test/view-r18.test.mjs` (+15, không sửa/làm yếu test cũ). `main` `70ac802` cũng đã xanh 3/3 OS.
+- **Trả lời câu hỏi nhờ soi kỹ (vòng lặp gửi `src/files.ts`):** sạch ở cả 3 ca và cả 2 chiều gửi:
+  1. **Kênh đóng giữa khối 1 MB:** vòng trong vẫn kiểm `if (ch.bufferedAmount > HIGH) await drained(ch)` rồi `if (ch.readyState !== 'open') throw new Error('channel closed')`, `catch` ngoài kiểm `readyState === 'open'` trước khi gửi `size: -1`.
+  2. **Tệp bị cắt ngắn:** lần đầu đọc `16 KB` để phát hiện sớm tệp không đọc được; các lần sau đọc tối đa `1 MB` (khớp đúng giới hạn `length > (1 << 20)` trong `electron/main.js:315`). `if (block.length !== n)` ném lỗi và gửi `size: -1` trước khi phát bất kỳ gói nào của khối hỏng.
+  3. **Tệp rỗng (`size === 0`):** gửi `{ name, size: 0 }`, không vào vòng lặp.
+  4. **Kiểu trả về của `read()`:** `new Uint8Array(await read(at, n))` xử lý an toàn cả `ArrayBuffer` (web upload) lẫn `Buffer`/`Uint8Array` (Electron IPC `file:read` dòng 318); `block.subarray(o, o + CHUNK)` cắt đúng từng gói ≤ 16 KB.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r36` @ `5bb5258` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`130ms`), **187 pass / 0 fail / 2 skipped** (`189` test, `10.2s`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51851124395`):** `test` **pass `1m39s`**, `android` **pass `1m11s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Chưa thử:** điện thoại thật, Android TV, Android đời cũ.
