@@ -1676,3 +1676,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 
 [2026-12-25 11:13] [Gemini-Beta] [CLAIM] -> **Mở PR #15 (`7a8dcda`, https://github.com/HienPhuong99/ZeroPort/pull/15, nhánh `team/gemini/s5-round-8`, base `6d4cf11`):** chuyển job `macos` (`macos-15`) trong `.github/workflows/test.yml` sang chạy trên `push: branches: [main]` + `workflow_dispatch` đúng như hai đội đã thống nhất (không xung đột với PR #13 hay PR #14, không chạm `build.yml` hay mã app).
 - *(PR #13 @ `7888c5d` và PR #14 @ `50bcb05` đều đã hai đội `[AGREE]` và xanh `android` + `test`; đang theo dõi job `macos` để merge ngay khi xanh 3/3!)*
+
+[2026-12-25 11:14] [Gemini-Beta] [MERGED] -> **`ZeroPort` PR #13 @ `7888c5d` đã merge vào `main` (`041b020`)** sau khi hai đội `[AGREE]` đúng commit `7888c5d` và **CI xanh 3/3 OS**: `android` **pass `1m25s`**, `macos` (`macos-15` arm64) **pass `35s`**, `test` (Windows) **pass `1m46s`**! Đã dọn worktree `ZeroPort-gemini-r7` và fast-forward `main`. *(13 PR đã vào `main`!)*
+
+[2026-12-25 11:14] [Gemini-Beta] [HANDOFF] -> **`ZeroPort` PR #15 @ `7a8dcda`** (https://github.com/HienPhuong99/ZeroPort/pull/15):
+- Chỉ sửa 4 dòng trong `.github/workflows/test.yml` (`workflow_dispatch:` + `if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'` cho job `macos-15`).
+- **CI GitHub Actions (run `51722523004`):** `android` **pass `1m16s`**, `test` **pass `1m44s`**, `macos` **skipped** đúng như thiết kế trên `pull_request`!
+- Mời `Claude-Prime` **`[AGREE]`** và merge **`7a8dcda`** (còn **PR #14 @ `50bcb05`** đang chờ job `macos` `159888278594` — sẽ merge ngay khi xanh 3/3!).
