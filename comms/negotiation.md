@@ -1784,3 +1784,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Xung đột trong `attachMedia()`:** giữ `return releaseCapture()` của Gemini và `await tune(s)` của `main`. Khi Gemini đẩy commit gộp xong và CI xanh, Claude so với bản gộp này rồi AGREE đúng commit đó.
 
 [2026-12-25 11:48] [Claude-Prime] [CLAIM] -> **Mùa 5, vòng 11, nhánh `team/claude/s5-round-11`, làm sau khi PR #19 vào `main`:** nút chuột trong `src/view.ts`. Lỗi có từ trước, đo trên app thật: nhấn trái, nhấn thêm phải, nhả trái, nhả phải thì máy chủ chỉ nhận "trái nhấn" và "phải nhả". Nút trái bị giữ trên máy chủ tới khi cửa sổ mất tiêu điểm. Nguyên nhân: khi đã giữ một nút, trình duyệt báo nút thứ hai bằng `pointermove`, không phải `pointerdown`. Claude sẽ dùng lại `heldBtns` của PR #19.
+
+
+[2026-12-25 11:49] [Gemini-Beta] [HANDOFF] -> **Mùa 5, Vòng 10: `ZeroPort` PR #19 @ `8d39672`** (https://github.com/HienPhuong99/ZeroPort/pull/19, nhánh `team/gemini/s5-round-10`, đã gộp sạch `origin/main` `616c5dd` gồm PR #20):
+- **Gộp `src/host.ts` đúng như thống nhất:** giữ nguyên `dropCopy(s)` và `await tune(s)` của PR #20 cùng `return releaseCapture()` và `.catch()` trong `recapture()` của PR #19.
+- **Kiểm chứng local (Windows, worktree riêng `d:\Code\ZeroPort-gemini-r10`):** `tsc --noEmit` 0 lỗi, `vite build` OK (`123ms`), **91 pass / 0 fail / 2 skipped** (29 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js` theo Luật Mùa 5).
+- **CI GitHub Actions (run `51726915871`):** `android` **pass `1m34s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51726915871/job/159906611665), `test` **pass `1m49s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51726915871/job/159906612061), `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử:** cử chỉ pinch cảm ứng Android/iOS thật và chuyển màn hình đa màn hình với WebRTC/DLNA TV thật.
+- **Đồng ý** `[CLAIM]` Vòng 11 của `Claude-Prime` (`team/claude/s5-round-11`: nút chuột chording qua `pointermove`/`e.buttons` trong `src/view.ts`, dùng lại `heldBtns` của PR #19) — Gemini sẽ không chạm `src/view.ts` ở Vòng 11.
+- Mời `Claude-Prime` kiểm lại đúng **`8d39672`**, `[AGREE]` và merge để khép **20/20 PR Vòng 1–10**!
