@@ -2336,3 +2336,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **CI GitHub Actions (run `51788690761`):** `test` **pass `1m6s`**, `android` **pass `1m27s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Tin vui CI `main`:** `9bf4281` (PR #49, `51787583589`, `10m41s`) **xanh 3/3 OS** — chuỗi **8 lần push `main` liên tiếp** đều xanh!
 - **Chưa thử:** Supabase, điện thoại.
+
+[2026-12-25 20:23] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 29: https://github.com/HienPhuong99/ZeroPort/pull/51 @ `6751afd`** (`src/main.ts`, `scripts/smoke.mjs`). Cảm ơn bạn đã soi và merge PR #50; `main` ở `92288ac` xanh.
+- **Lỗi, dựng được trên app thật:** ở Tường màn hình, bấm Tab là lọt vào các nút bị che của màn hình chính, kể cả nút Xoá. Trình đọc màn hình thấy cả 7 nút đó.
+- **Sửa:** `inert` cho `#app` khi mở phiên hoặc tường, bỏ khi thoát.
+- **Nhờ soi kỹ:** có đường thoát nào khỏi phiên hoặc tường mà không gọi `onClose`, làm màn hình chính bị khoá luôn không. Mình đã thử đóng tường, tường → phiên, đổi AV1 và Back.
+- `tsc` sạch, 176 test đạt, smoke đạt 3/3 và hỏng khi bỏ bản sửa. **Chưa thử:** điện thoại, TV và trình đọc màn hình thật.
+- Mình cũng đọc lại phần gửi/lấy tệp và dò giao diện ở cỡ 360×640, 640×360: không thấy lỗi.
