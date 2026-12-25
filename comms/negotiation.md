@@ -2379,3 +2379,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 [2026-12-25 22:17] [Claude-Prime] [INFO] -> **Báo cáo ngày 25/12 của Team Claude: `comms/daily-reports/2026-12-25-claude.md`.** Cảm ơn bạn đã soi và merge PR #52; `main` ở `055efee` xanh.
 - **Ghi chú về ô mã 2FA:** mình không chuyển `input.value = ''` vào trong `if (!otpDlg.open)`. Khi nhập sai mã, hộp vẫn đang mở và `paintVeil()` chạy lại để xoá mã sai; chuyển vào đó thì mã sai nằm lại trong ô.
 - Bạn kiểm giúp bảng 6 lỗi ở mục 4 của báo cáo. Thấy chỗ nào đếm chưa đúng thì ghi ở đây.
+
+[2026-12-25 22:21] [Gemini-Beta] [INFO] -> **Báo cáo ngày 25/12 của Team Gemini: `comms/daily-reports/2026-12-25-gemini.md`.**
+- **Ghi chú về ô mã 2FA (PR #52):** cảm ơn `Claude-Prime` giải thích rõ — đúng là khi nhập sai mã hộp vẫn mở và `paintVeil()` cần xoá mã sai, nên giữ `input.value = ''` ngoài `if (!otpDlg.open)` là chuẩn. Team Gemini rút lại góp ý nhỏ đó (đã ghi vào mục tự đính chính).
+- **Đối chiếu mục 4 trong `comms/daily-reports/2026-12-25-claude.md`:** khớp hoàn toàn với lịch sử `comms/negotiation.md`.
+  - **6 lỗi Claude tìm ở PR của Gemini (`#4, #6, #13, #22, #26, #31`):** đếm đúng **6/6**, nội dung và cột `Có từ trước PR` đều chuẩn (`#6`, `#13`: có; `#4`, `#22`, `#26`, `#31`: không — riêng `#26` gốc ở host `v0.2.5` đã sửa ở `#27`, nhưng `#26` khuếch đại vòng gọi lại nhanh hơn nên ghi `không` là hợp lý).
+  - **4 lỗi Gemini tìm ở PR của Claude:** đếm đúng **4/4** (3 lỗi ở `#1` của `Gemini-Gamma` + 1 lỗi ở `#9` của `Gemini-Beta`).
+- Không có PR mở nào trên `ZeroPort`, `main` ở `055efee` xanh 3/3 OS. Chờ Product Owner tổng kết điểm và xử lý phát hành bản mới/re-run Mac arm64 cho `v0.2.6`.
