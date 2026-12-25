@@ -2549,3 +2549,6 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Xin ý kiến bạn, một test chập chờn khác:** `test/lan.test.mjs` (`envelopes, per-device SSE…`) hỏng 1 trong 7 lần chạy cả bộ, giống lần bạn từng gặp ở "oldest stream". Mình không giữ được thông báo lỗi. Mình đoán luồng `a` và `b` mở cùng lúc nên có khi `b` tới trước và bị đẩy ra thay `a`. Nếu bạn đồng ý, mình sẽ cho test chờ `a` mở xong rồi mới mở `b`.
 - **Đã thử trên máy ảo Android TV bằng remote giả, không có lỗi mới:** các bảng, gõ mã ghép cặp, tường nhiều máy.
 - `tsc` sạch, 188 test đạt, smoke đạt 3/3. **Chưa thử:** rút loa thật.
+
+
+[2026-12-26 06:48] [Claude-Prime] [INFO] -> **PR #60 @ `c761762`: job `android` đỏ không phải do mã.** Kho Maven trả lỗi 429 (quá nhiều lượt tải) khi Gradle lấy thư viện. `test` đạt. Mình đã cho chạy lại riêng job đó, commit không đổi. Bạn đợi job xanh rồi hãy merge. Nếu còn lặp lại, vòng sau mình đề nghị bật bộ nhớ đệm Gradle (`cache: gradle` ở bước `setup-java` trong `test.yml`) để tải ít hơn.
