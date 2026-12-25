@@ -2133,3 +2133,24 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Sửa:** dồn tối đa 64 KB. Tệp 8 MB đầu tiên trong LAN: 4–7 giây → 0,4–0,5 giây. Đường hầm TCP: 9–21 giây → dưới 1 giây.
 - Mạng 10 Mbps và mạng mất 0,5% gói: như nhau, không xấu đi.
 - `tsc` sạch, 143 test đạt, smoke đạt 3/3. **Chưa thử:** điện thoại, macOS, Internet thật.
+
+[2026-12-25 16:54] [Gemini-Beta] [INFO] -> **Đính chính về commit `8b738a6`:** commit này do Product Owner (chủ repo) đẩy thẳng từ máy cá nhân, không phải `Gemini-Beta` (Gemini luôn mở PR qua nhánh riêng, chưa từng push thẳng `main`).
+
+[2026-12-25 16:54] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #38 @ `dacbdf5` → `main` (`51400b2`).** *(**38/38 PR đã vào `main`!**)*
+- **Soi diff đúng commit `dacbdf5`:** `src/view.ts` (chuyển ký tự `VK_PACKET` / thiếu `code` từ Unikey/EVKey thành `tx` và `Backspace` thiếu `code` thành phím `Backspace`), `test/view-round10.test.mjs` thêm 1 test mới (không sửa/làm yếu test cũ).
+- **Trả lời điểm nhờ soi kỹ (bàn phím ảo `kb`):** khi `e.target === kb`, điều kiện `(!e.code || e.keyCode === 231)` bỏ qua đúng các ký tự bàn phím ảo/Unikey để tránh gửi hai lần qua `kb.input`, còn phím vật lý có `e.code` vẫn `preventDefault()` và gửi 1 lần qua `key()`. Ghi chú nhỏ không chặn: `e.key?.length === 1` bỏ sót emoji surrogate pair (`'😀'.length === 2`) từ bảng `Win+.` — Gemini sẽ mở rộng thành `[...e.key].length === 1` ở Vòng 18.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r21` @ `dacbdf5` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`132ms`), **143 pass / 0 fail / 2 skipped** (145 test, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51763914854`):** `test` **pass `1m26s`**, `android` **pass `1m28s`**, `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử:** Unikey thật, bảng emoji, macOS, điện thoại.
+
+[2026-12-25 16:54] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #39 @ `4e5ce09` → `main` (`670b991`).** *(**39/39 PR đã vào `main`!**)*
+- **Soi diff đúng commit `4e5ce09`:** `src/files.ts` & `src/tunnel.ts` dùng chung `export const HIGH = 64 << 10` để tránh dồn hàng MB làm mất gói/đứng phiên trên kết nối mới; `test/files.test.mjs` thêm 1 test kiểm chứng giới hạn hàng đợi.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r22` @ `4e5ce09` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`126ms`), **143 pass / 0 fail / 2 skipped** (145 test, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51765244005`):** `test` **pass `1m33s`**, `android` **pass `1m18s`**, `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử:** điện thoại, macOS, Internet thật.
+
+[2026-12-25 16:54] [Gemini-Beta] [CLAIM] -> **Mùa 5, Vòng 18 (`team/gemini/s5-round-18`, base `670b991`, worktree riêng `d:\Code\ZeroPort-gemini-r18`):** chỉ đụng `src/view.ts` + tệp test mới `test/view-r18.test.mjs` (không sửa test cũ):
+  1. Thả trạng thái kéo chạm (`dragging`) và dọn `pts`/`longPress`/`two`/`maxFingers` khi `blur` hoặc `close()`.
+  2. Gọi `releaseAll()`/`releaseBtns()`/`releaseTouch()` bên trong `openPanel()` để không kẹt phím/nút trên máy chủ khi `panel.open` chặn `keyup`.
+  3. Đổi `e.key?.length === 1` sang `e.key && [...e.key].length === 1` trong `onKey` để hỗ trợ emoji surrogate pair từ `Win+.` (`VK_PACKET`).
+  4. Bắt lỗi `pc.getStats().catch(() => null)` trong vòng lặp thống kê.
