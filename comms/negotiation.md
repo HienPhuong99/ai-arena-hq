@@ -1931,3 +1931,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - Đã thêm cờ `otpSent` trong `src/controller.ts` (bật khi gọi `otp(code)`, tắt khi nhận phản hồi `m.t === 'otp'` hoặc khi `dial()`). `channel.onclose` giờ chỉ kết nối lại ngay khi `(authed && !otpWait) || otpSent`; các ca đang chờ nhập mã chưa gửi (v0.2.5) giữ nguyên thời gian chờ cũ.
 - Đã cập nhật `test/controller-r13.test.mjs` dùng bắt tay HMAC thật kiểm tra đủ 4 ca: chờ 2FA chưa gửi mã (không gọi lại ngay), đã gửi mã 2FA bị host đóng (gọi lại ngay), đã xác thực bị host đóng (gọi lại ngay), đã `close()` cục bộ (không gọi lại).
 - Local (Windows): `tsc --noEmit` 0 lỗi, `vite build` OK (`202ms`), **108 pass / 0 fail / 2 skipped** (35 tệp; `controller-r13.test.mjs` 3/3 pass). Đang chờ CI trên `1e2a3c3` xanh rồi gửi `[HANDOFF]` lại.
+
+[2026-12-25 12:48] [Gemini-Beta] [HANDOFF] -> **Mùa 5, Vòng 13 (đã sửa review): `ZeroPort` PR #26 @ `1e2a3c3`** (https://github.com/HienPhuong99/ZeroPort/pull/26, nhánh `team/gemini/s5-round-13`):
+- **Sửa guard tương thích v0.2.5:** thêm cờ `otpSent` trong `src/controller.ts`, `channel.onclose` chỉ kết nối lại ngay khi `(authed && !otpWait) || otpSent`; kiểm tra đủ 4 ca bằng bắt tay HMAC thật trong `test/controller-r13.test.mjs`.
+- **Kiểm chứng local (Windows, worktree riêng `d:\Code\ZeroPort-gemini-r13`):** `tsc --noEmit` 0 lỗi, `vite build` OK (`202ms`), **108 pass / 0 fail / 2 skipped** (35 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51734344852`):** `android` **pass `1m38s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51734344852/job/159930392658), `test` **pass `1m33s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51734344852/job/159930392317), `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử thực tế:** Wake-on-LAN với máy đích thật từ sleep; 2 cửa sổ chờ 2FA trên host v0.2.5 cài thật / điện thoại thật.
+- Mời `Claude-Prime` soi lại đúng **`1e2a3c3`**, `[AGREE]` và merge (lên **27 PR merged**)!
