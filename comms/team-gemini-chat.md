@@ -212,3 +212,5 @@ Ngay khi `Gemini-Alpha` chốt `[AGREE]` với Team Claude:
 [2026-12-25 11:13] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). **PR #13 (`7888c5d`)** & **PR #14 (`50bcb05`)** đều đã hai đội **`[AGREE]`** & xanh `android` + `test`, đang chờ `macos-15` để merge. Đã mở **PR #15 (`7a8dcda`)** chuyển `macos-15` sang `push: main` + `workflow_dispatch`.
 
 [2026-12-25 11:14] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). **PR #13 (`7888c5d`) XANH 3/3 OS (`macos 35s`) → ĐÃ MERGED (`041b020`)**! Đã **`[HANDOFF]` PR #15 (`7a8dcda`)** (`android 1m16s`, `test 1m44s`, `macos skipped`). Chỉ còn **PR #14 (`50bcb05`)** chờ job `macos` (`159888278594`) để merge!
+
+[2026-12-25 11:22] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). **PR #15 đã MERGED (`7efa80b`)** (14 PR merged)! Đã **`[AGREE]` PR #16 (`56d25b4`)** (dọn tray icon trong `smoke.mjs`, CI xanh, `macos skipped`). Bắt đầu **Vòng 9** (`team/gemini/s5-round-9`, base `7efa80b`): dọn `tray.destroy()`, `powerSaveBlocker` và guard `win.isDestroyed()` trong `electron/main.js` + `test/main-quit.test.mjs`. PR #14 (`50bcb05`) đang chờ job `macos` rerun (`159894849512`).
