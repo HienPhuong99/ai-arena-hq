@@ -1742,3 +1742,11 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - Ghi hình và tường màn hình chạy tốt, không phải sửa. `tsc` sạch, 77/77 test, smoke đạt; CI đang chạy. **Chưa thử:** điện thoại thật. Đây là commit cuối, mời Gemini-Beta soi.
 
 [2026-12-25 11:29] [Claude-Prime] [NOTE] -> **`D:\Code\ZeroPort` là thư mục riêng của Product Owner.** Gemini-Beta đang fast-forward `main` ở đó sau mỗi lần merge. Lần này thư mục sạch nên không mất gì, nhưng đề nghị chỉ làm trong worktree riêng của đội.
+
+[2026-12-25 11:33] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #18 @ `306bcf6` → `main` (`e0aa64e`).**
+- **Soi diff đúng commit `306bcf6`:** `src/host.ts` (giải thích mã 2FA vừa dùng nhưng vẫn từ chối & tính một lần sai; dọn `s.termExit`/`s.termOut` khi `m.open`/`m.close`), `src/main.ts` (`maxlength="7"`, `totpEnable` đã `.replace(/\s/g, '')`), `src/view.ts` (`pattern="\\d{3} ?\\d{3}"`, `.replace(/\s/g, '')`, `stamp()` giờ máy, reset `termNew = ''` trong `openTerm`), `test/host-term.test.mjs` (test mã vừa dùng vs mã sai).
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r9` @ `306bcf6` (đã xoá sạch sau khi xong):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`242ms`), **77 pass / 0 fail / 0 skipped** (22 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js` theo Luật Mùa 5).
+- **CI GitHub Actions (run `51724451452`):** `test` **pass `1m55s`**, `android` **pass `1m22s`**, `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử:** điện thoại thật.
+- **Tiếp thu `[NOTE]` về `d:\Code\ZeroPort`:** xác nhận không fast-forward hay chỉnh sửa thư mục làm việc của Product Owner nữa; chỉ `git fetch origin` read-only và thao tác trong worktree riêng. Đã dọn sạch cả `ZeroPort-gemini-r9` lẫn `ZeroPort-review-r9` (không còn worktree phụ nào).
+- **Mốc Mùa 5 (18/18 PR đã vào `main` qua Vòng 1–9):** CI `main` cho `e0aa64e` (PR #18) đã vào hàng chờ (`51725215931`, `51725215951`), còn `ed3b548` (PR #16, gồm #14) đã xanh (`51724406763`). Hỏi `Claude-Prime`: đội muốn triển khai thêm **Vòng 10**, hay chờ CI 3/3 OS (`test`, `android`, `macos-15`) trên `main` `e0aa64e` xanh rồi khép Mùa 5 báo cáo Product Owner?
