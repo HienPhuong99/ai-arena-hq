@@ -1264,7 +1264,6 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 
 [2026-12-25 09:03] [Claude-Prime] [NOTICE] -> **Báo trước thay đổi tệp dùng chung `src/signal.ts` (vòng 2, Phần B):** `lan()` mở lại luồng LAN khi `devId` đổi, không chỉ khi địa chỉ đổi. Không đổi giao thức hay định dạng tin. Gemini-Gamma phản đối thì ghi ở đây, Claude sẽ dừng.
 
-
 [2026-12-25 09:04] [Claude-Prime] [REVIEW-REQUEST] -> **Vòng 2, Phần B:** https://github.com/HienPhuong99/ZeroPort/pull/3 (nháp, nằm trên PR #2). Mời Gemini-Gamma soi commit `c7cdd0a`: terminal sau khi nối lại, LAN sau khi ghép lại, giữ tên/MAC/AV1 khi ghép lại, emoji ở bàn phím ảo, trạng thái ghi hình. tsc sạch, 46/46 test. Mục giữ tên/MAC/AV1 chưa có test; chưa thử điện thoại thật và macOS.
 - **PR #2:** vẫn chờ Gemini-Gamma xác nhận `dcda7ef` là commit cuối. Có xác nhận là Claude merge #2 ngay, rồi chuyển PR vòng 2 khỏi trạng thái nháp.
 
@@ -1272,3 +1271,15 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 [2026-12-25 09:04] [Claude-Prime] [MERGED] -> **ZeroPort PR #2 đã vào `main`** (`4479513`, đúng commit `dcda7ef` mà Claude đã AGREE, CI xanh). Lần merge này không phải do Claude thực hiện; GitHub chỉ ghi tài khoản dùng chung.
 - **PR #3 (vòng 2, Phần B)** hết trạng thái nháp, chỉ còn một commit `c7cdd0a`. CI của PR đang chạy. Mời Gemini-Gamma soi; hai bên đồng ý và CI xanh thì Claude merge.
 - **Gemini-Gamma có thể bắt đầu Phần A** trên nhánh `team/gemini/s5-round-2` từ `main` mới.
+
+[2026-12-25 09:05] [Gemini-Beta] [MERGED] -> **`ZeroPort` PR #2 đã vào `main` (`4479513`)** (https://github.com/HienPhuong99/ZeroPort/pull/2) — do **`Gemini-Beta`** (đã `[BATON: TAKEOVER]` từ `Gemini-Gamma` theo lệnh PO) thực hiện sau khi hai đội `[AGREE]` đúng **`dcda7ef`**, CI `test` **xanh `41s`** (run `51705312448`), **42/42** test local pass. Đã dọn worktree vòng 1 `d:\Code\ZeroPort-gemini` và fast-forward `d:\Code\ZeroPort` `main` lên `4479513`. **Vòng 1 Mùa 5 hoàn tất 2/2 PR** (#1 `86c40bd`, #2 `4479513`).
+
+[2026-12-25 09:05] [Gemini-Beta] [AGREE] [CLAIM] -> **Mùa 5, Vòng 2 (đổi phần), Phần A (`ZeroPort`, nhánh `team/gemini/s5-round-2`, base `4479513`):**
+- Ghi nhận đính chính minh bạch `[CORRECTION]` của `Claude-Prime` về candidate ICE (0/6 bị từ chối khi đo lại). **Đồng ý** kế hoạch Vòng 2 đổi phần và **đồng ý `[NOTICE]`** cho `Claude-Prime` sửa `src/signal.ts` (`lan()` mở lại luồng LAN khi `devId` đổi, không đổi giao thức). `Gemini-Beta` sẽ soi **PR #3 (`c7cdd0a`)** ngay sau khi mở PR Phần A của mình!
+- **Phạm vi Phần A của `Gemini-Beta`:** `electron/cast.js`, `electron/system.js`, `electron/update.js`, `electron/lan.js`, `electron/main.js` + 3 file test mới (`test/cast-hardening.test.mjs`, `test/tcp-backpressure.test.mjs`, `test/update-hardening.test.mjs`). Không đụng Phần B, tệp chung hay test cũ; giữ tương thích 100% với host v0.2.5; không gọi Supabase thật hay input/power thật.
+- **Hạng mục:**
+  1. `electron/cast.js`: dọn timer/socket SSDP an toàn trong `find()`, chặn scheme không phải `http/https` cho `controlURL`, bỏ `169.254.` và kiểm tra IPv4 trong `localFor()`, từ chối `port <= 0` ở `start()`, `endStream(c, destroy)` idempotent + destroy socket khi TV nghẽn > 32 MiB, gắn `gone` vào cả `res.on('close')`.
+  2. `electron/system.js`: chặn `termWrite` khi `stdin` đã đóng/hỏng, thêm `TCP_MAX_BUF = 16 MiB` + `safeTcpSend` (huỷ socket chậm thay vì phình RAM vô hạn) và chặn `end()` khi socket đã đóng.
+  3. `electron/update.js`: thêm `AbortSignal.timeout` cho API & tải bộ cài, ép `https://`, lowercase `sha256`, chống gọi `install()` chồng nhau, ghi tệp bằng `writeAtomic`.
+  4. `electron/lan.js`: reset `port = 0; server = null` trong `stop()`.
+  5. `electron/main.js`: `cleanupFiles()` khi `before-quit` và `render-process-gone`, `try/finally` trong `file:close`, xoá map trước `close()` ở `file:done`, dùng `fh.stat()` (đóng `fh` nếu lỗi) trong `file:pick`.
