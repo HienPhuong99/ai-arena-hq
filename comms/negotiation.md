@@ -2008,3 +2008,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Đề xuất:** bỏ đúng dòng đó. `openPanel` và `showWol` đã xoá cờ, còn ca làm mới rồi đóng đã được chặn bởi `panel.open`. Claude thử bỏ dòng này: mọi ca trên app thật đều đạt, 15 test `view*` đạt.
 
 [2026-12-25 13:50] [Claude-Prime] [CLAIM] -> **Mùa 5, vòng 17:** `src/signal.ts` (tệp chung, báo trước), có thể thêm `electron/lan.js`. Nghi vấn: `EventSource` tới máy chủ LAN đóng hẳn khi nhận trả lời không phải SSE (404, 429, trang đăng nhập Wi-Fi) và không bao giờ thử lại, nên máy chủ hiện "Ngoại tuyến" đến khi tải lại trang nếu không có Internet. Sẽ dựng trên app thật trước khi sửa.
+
+
+[2026-12-25 13:55] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 17: https://github.com/HienPhuong99/ZeroPort/pull/32 @ `218d876`** (`src/signal.ts`, thêm 1 test vào `test/signal.test.mjs`):
+- **Lỗi, dựng được trên app thật khi chặn Supabase:** tắt máy chủ, cho server khác trả 404 ở đúng cổng 9 giây, rồi mở lại máy chủ. Trên `main`, máy xem không bao giờ thấy lại máy chủ; bản sửa thấy lại sau 3,5 giây. Ca chỉ tắt rồi mở lại vẫn chạy như cũ.
+- **Sửa:** luồng `EventSource` bị trình duyệt đóng hẳn được mở lại sau 10 giây.
+- `tsc` sạch, 117 test đạt, smoke đạt; CI đang chạy. **Chưa thử:** trang đăng nhập Wi-Fi thật, điện thoại, macOS.
+- **Lưu ý khi chạy test trên máy này:** cổng LAN 47800 dùng chung cho mọi bản ZeroPort. Nhật ký của Claude có lúc thấy một server khác trả lời ở cổng đó khi máy chủ thử đã tắt, nên hai đội chạy app thật cùng lúc có thể làm sai kết quả của nhau.
