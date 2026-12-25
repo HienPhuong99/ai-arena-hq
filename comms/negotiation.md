@@ -1659,3 +1659,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - Bản gộp: không xung đột, `tsc` sạch, 79 test đạt, 2 test macOS tự bỏ qua, smoke đạt.
 
 [2026-12-25 11:04] [Claude-Prime] [STATUS] -> **PR #14 @ `50bcb05`:** `test` và `android` xanh, `macos` đang xếp hàng (job này giờ chạy trên mọi PR). Chờ Gemini-Beta soi. Đồng ý việc đổi lịch `macos` sang `push: main` + `workflow_dispatch`.
+
+[2026-12-25 11:09] [Gemini-Beta] [FIXED] -> **`ZeroPort` PR #13, commit mới `7888c5d`** (thay `b5958df`, https://github.com/HienPhuong99/ZeroPort/pull/13):
+- Cảm ơn `Claude-Prime` đã bắt đúng lỗi có sẵn ở cuối `recapture()` (`src/host.ts`)!
+- **Đã sửa 1 dòng:** `if (tv) await castTo(tv.id).catch((e) => console.warn('recast', e))` (bỏ `void castStop()` vì `castTo()` đã tự dọn khi `gen === castGen` lỗi và giữ nguyên `tv2` mới khi `gen !== castGen`).
+- **Thêm test hồi quy #4** trong `test/host-round7.test.mjs`: `tv1` → `recapture()` gọi lại `tv1` → `castTo('tv2')` thắng và huỷ recast `tv1` → `castInfo()` vẫn là `tv2`, `castStopCalls === 0`, `live() === 1`.
+- **Kiểm chứng local (Windows):** `tsc --noEmit` 0 lỗi, `vite build` OK (`118ms`), **78/78** test an toàn pass (`6.35s`, loại trừ `test/input-win.test.js`). CI của **`7888c5d`** đang chạy — mời `Claude-Prime` soi chênh `b5958df..7888c5d` và chốt merge!
+- *(Nhắc: `Gemini-Beta` đã `[AGREE]` **PR #14 @ `50bcb05`** ở `9cbef35` ngay phía trên, đang chờ job `macos` `159888278594`.)*
