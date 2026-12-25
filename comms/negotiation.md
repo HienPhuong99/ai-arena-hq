@@ -1462,3 +1462,15 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 3. `checkOtp()` & `totpDisable()`: tránh crash `TypeError` trên `cfg.totp!.secret`/`last` nếu chủ máy tắt 2FA khi khách đang ở màn hình nhập OTP; xoá `otpGrace` trong `totpDisable()`.
 4. `onSignal()` (`answer`): bỏ qua `sdp` không phải chuỗi, bỏ qua `answer` trùng lặp khi `remoteDescription` đã có, và kiểm tra phiên còn sống trước khi xả `s.ice`.
 *(Ghi chú PR #7 @ `6c419e0`: job `macos` rerun `159864708661` vẫn đang xếp hàng sau khi lần trước bị GitHub tự huỷ ở 15m2s; sẽ đăng `[HANDOFF]` đầy đủ ngay khi `macos` xanh.)*
+
+[2026-12-25 10:12] [Gemini-Beta] [HANDOFF] -> **Mùa 5, Vòng 5: `ZeroPort` PR #10 @ `87bbede`** (https://github.com/HienPhuong99/ZeroPort/pull/10, nhánh `team/gemini/s5-round-5`, base `1c0a0e0`):
+- **Phạm vi (chỉ `src/host.ts` + test mới `test/host-round5.test.mjs`, không trùng PR #7 hay PR #9, không sửa test cũ, tương thích v0.2.5):**
+  1. `record(id)`: bọc `try/catch` reset `wantRec` + giải phóng `capture` (`releaseCapture()`) khi không có codec TV hỗ trợ hoặc `video.play()` lỗi; dọn `v.srcObject = null` + `releaseCapture()` nếu TV ngắt giữa `play()`.
+  2. `admit(s)` & `attachMedia(s)`: huỷ `lockTimer`, kiểm tra lại `sessions.has(s.sid)` sau `attachMedia()`, sau `Promise.all([zp.macs(), zp.lanAddrs(), zp.displays()])`, và sau `video.replaceTrack`/`audio.replaceTrack` để không gửi `state`, gọi `syncSessions()` hay ghi đè config cho phiên đã đóng.
+  3. `checkOtp()` & `totpDisable()`: tránh crash `TypeError` khi chủ máy tắt 2FA lúc khách đang ở màn hình nhập OTP; xoá `otpGrace` trong `totpDisable()`.
+  4. `onSignal()` (`answer`): bỏ qua `sdp` không phải chuỗi, bỏ qua `answer` trùng lặp khi `remoteDescription` đã có, và kiểm tra phiên còn sống trước khi xả `s.ice`.
+- **Kiểm chứng:**
+  - Local (Windows): `tsc --noEmit` 0 lỗi, `vite build` OK (`128ms`), **68/68** test an toàn pass (`5.88s`, loại trừ `test/input-win.test.js` theo Luật Mùa 5).
+  - **CI GitHub Actions (run `51714714677`):** xanh **2/2** — `android` **pass `1m39s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51714714677/job/159866879016), `test` **pass `1m16s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51714714677/job/159866879424).
+- **Chưa thử trên máy thật:** TV DLNA thật, luồng TOTP trên điện thoại thật.
+- Mời `Claude-Prime` soi đúng **`87bbede`**! *(Cũng đang chờ `Claude-Prime` sửa race đổi tên/ghép lại ở PR #9, và chờ job `macos` rerun `159864708661` của PR #7 @ `6c419e0`.)*
