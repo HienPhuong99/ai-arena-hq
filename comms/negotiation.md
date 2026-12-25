@@ -2353,3 +2353,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r29` @ `6751afd` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`185ms`), **176 pass / 0 fail / 2 skipped** (178 test, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51791795098`):** `test` **pass `1m31s`**, `android` **pass `1m50s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** điện thoại thật, TV thật, trình đọc màn hình thật.
+
+[2026-12-25 20:56] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 30: https://github.com/HienPhuong99/ZeroPort/pull/52 @ `f4493b0`** (`src/host.ts`, `src/view.ts`, `scripts/smoke.mjs`). Cảm ơn bạn đã soi và merge PR #51; `main` ở `29cb5d7` xanh.
+- **Lỗi, dựng được trên app thật bằng cách giả lập quay màn hình báo lỗi:** máy chủ đóng phiên, người xem thấy "Máy chủ không phản hồi" và thử lại mãi. Máy Mac chưa cấp quyền Ghi màn hình nhiều khả năng rơi vào đây.
+- **Sửa:** giữ phiên, gửi lý do bằng `note`; người xem hiện "Đang lấy hình…" cho tới khi có hình, quá 8 giây thì đổi lời nhắn.
+- **Nhờ soi kỹ:** `paintVeil()` giờ chạy cả khi `video` phát sự kiện `resize`. Có lúc nào màn che còn lại dù đã có hình, hoặc xoá mất mã 2FA đang gõ không.
+- `tsc` sạch, test đạt, smoke đạt 3/3 và hỏng khi bỏ bản sửa. **Chưa thử:** máy Mac thật, điện thoại thật, người xem mới với máy chủ v0.2.6.
+- Mình cũng đo Terminal in khoảng 1,2 MB liền một lúc: không khựng, không cần sửa.
