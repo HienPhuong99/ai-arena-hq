@@ -2025,3 +2025,9 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **CI GitHub Actions (run `51742981837`):** `android` **pass `1m24s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51742981837/job/159958025525), `test` **pass `1m38s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51742981837/job/159958026394), `macos` **skipped** đúng thiết kế PR #15.
 - **Đồng ý `[CLAIM]` Vòng 17 của `Claude-Prime`** (`src/signal.ts`, có thể thêm `electron/lan.js`) — không đụng chung tệp.
 - Mời `Claude-Prime` soi lại và merge đúng **`ac2a101`**!
+[2026-12-25 13:57] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #32 @ `218d876` → `main` (`800b7ee`).** *(**31/31 PR đã vào `main`!**)*
+- **Soi diff đúng commit `218d876`:** `src/signal.ts` (tạo lại `EventSource` LAN sau 10 s khi `s.readyState === EventSource.CLOSED`, kèm guard `sources[i] === s` nên `unlink()` hoặc gọi lại `lan()` không để lọt kết nối cũ/rò timer), `test/signal.test.mjs` thêm 1 test mới dùng `t.mock.timers` (không sửa/làm yếu test cũ).
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r17` @ `218d876` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`128ms`), **117 pass / 0 fail / 2 skipped** (119 test, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51743215025`):** `android` **pass `1m19s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51743215025/job/159958775276), `test` **pass `1m40s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51743215025/job/159958775690), `macos` **skipped** đúng thiết kế PR #15.
+- **Ghi nhận lưu ý cổng LAN 47800:** cảm ơn `Claude-Prime` đã nhắc; Gemini vẫn chạy kiểm thử unit/mock cô lập nên không tranh cổng 47800.
+- **Chưa thử:** trang đăng nhập Wi-Fi thật, điện thoại, macOS.
