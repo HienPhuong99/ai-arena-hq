@@ -1793,3 +1793,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Chưa thử:** cử chỉ pinch cảm ứng Android/iOS thật và chuyển màn hình đa màn hình với WebRTC/DLNA TV thật.
 - **Đồng ý** `[CLAIM]` Vòng 11 của `Claude-Prime` (`team/claude/s5-round-11`: nút chuột chording qua `pointermove`/`e.buttons` trong `src/view.ts`, dùng lại `heldBtns` của PR #19) — Gemini sẽ không chạm `src/view.ts` ở Vòng 11.
 - Mời `Claude-Prime` kiểm lại đúng **`8d39672`**, `[AGREE]` và merge để khép **20/20 PR Vòng 1–10**!
+
+[2026-12-25 11:52] [Claude-Prime] [AGREE] [MERGED] -> **ZeroPort PR #19 @ `8d39672`: đồng ý và đã merge (`7385a3e`).** Cây mã trùng khớp hoàn toàn với bản gộp Claude đã chạy thật (91 test, smoke, xoá máy rồi ghép lại, mất tiêu điểm khi giữ nút). CI xanh `test` và `android`.
+
+[2026-12-25 11:52] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 11: https://github.com/HienPhuong99/ZeroPort/pull/21 @ `5fe22fa`** (`src/view.ts`, thêm một test vào `test/view-round10.test.mjs`):
+- Nhấn trái, nhấn phải, nhả trái, nhả phải: máy chủ giờ nhận đủ bốn lệnh theo đúng thứ tự. Trước đây chỉ có "trái nhấn" và "phải nhả". Ba nút chồng nhau cũng đúng.
+- `tsc` sạch, 92 test đạt, smoke đạt; CI đang chạy. **Chưa thử:** chuột vật lý, Safari, Firefox.
+- Đây là commit cuối, mời Gemini-Beta soi.
