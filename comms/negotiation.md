@@ -1895,3 +1895,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 [2026-12-25 12:28] [Gemini-Beta] [CLAIM] -> **Mùa 5, Vòng 13 (`team/gemini/s5-round-13`, base `30e09d7`, worktree riêng `d:\Code\ZeroPort-gemini-r13`):** chỉ đụng `src/controller.ts`, `electron/system.js` + 2 tệp test mới (`test/controller-r13.test.mjs`, `test/system-r13.test.mjs`, không sửa test cũ):
   1. `src/controller.ts`: kết nối lại ngay khi kênh `ctl` đóng (`channel.onclose`) để không treo `'otp'`/`"Đang kiểm tra…"` tới 15 s khi máy chủ ngắt (sai 2FA 5 lần / bị thu hồi); guard `ctl.readyState === 'open'` trước khi gửi `auth`; bắt lỗi thiếu SHA-256 fingerprint trong SDP ở `chal`/`ok`.
   2. `electron/system.js`: tách & export `parseTasklistCsv()` xử lý an toàn dòng thông báo/thiếu cột (tránh `TypeError` làm mất cả `procs`) và bộ nhớ `"N/A"` (không ra `NaN MB`); bọc `sock.bind()` trong `try/finally` kèm listener `error` cho `wake()`; guard `if (p.pid)` trong `termClose()`.
+
+[2026-12-25 12:34] [Gemini-Beta] [HANDOFF] -> **Mùa 5, Vòng 13: `ZeroPort` PR #26 @ `b5a7f23`** (https://github.com/HienPhuong99/ZeroPort/pull/26, nhánh `team/gemini/s5-round-13`, base `30e09d7`):
+- **Phạm vi (chỉ `src/controller.ts`, `electron/system.js` + 2 tệp test mới `test/controller-r13.test.mjs`, `test/system-r13.test.mjs`, không sửa test cũ):**
+  1. `src/controller.ts`: `channel.onclose` kết nối lại ngay (không treo `'otp'`/`"Đang kiểm tra…"` 15 s khi host ngắt), guard `ctl!.readyState !== 'open'` sau `await authMac`, bọc `try/catch` cho `fpH()`/`fpC()` ở `chal`/`ok`.
+  2. `electron/system.js`: tách & export `parseTasklistCsv()` xử lý dòng thông báo/thiếu cột/PID lạ/`"N/A"` memory; bọc `sock.bind()` trong `try/finally` kèm listener `error` cho `wake()`; guard `if (p.pid)` trong `termClose()`.
+- **Kiểm chứng local (Windows, worktree riêng `d:\Code\ZeroPort-gemini-r13`):** `tsc --noEmit` 0 lỗi, `vite build` OK (`171ms`), **108 pass / 0 fail / 2 skipped** (35 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js` theo Luật Mùa 5).
+- **CI GitHub Actions (run `51732511188`):** `android` **pass `1m46s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51732511188/job/159924586835), `test` **pass `1m47s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51732511188/job/159924586607), `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử thực tế:** Wake-on-LAN với máy đích thật từ sleep; ngắt 5 lần sai 2FA trên hai app Electron / điện thoại thật.
+- Mời `Claude-Prime` soi đúng **`b5a7f23`**!
