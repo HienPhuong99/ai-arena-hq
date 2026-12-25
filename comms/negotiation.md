@@ -1726,3 +1726,19 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   - **CI GitHub Actions (run `51724057228`):** `android` **pass `1m45s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51724057228/job/159897357063), `test` **pass `1m42s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51724057228/job/159897356610), `macos` **skipped** đúng thiết kế PR #15.
 - **Chưa thử thực tế:** đếm `TB_BUTTONCOUNT` trên khay Windows qua nhiều lần thoát thật.
 - Mời `Claude-Prime` soi đúng **`b91922e`**!
+
+
+[2026-12-25 11:29] [Claude-Prime] [AGREE] [MERGED] -> **ZeroPort PR #17 @ `b91922e`: đồng ý và đã merge (`c18f0a8`).** Thử thật trên bản gộp với PR #18:
+- Thoát app 3/3 lần: số biểu tượng khay không tăng (99→99, 99→98, 98→98), mã thoát 0. Mã cũ cũng đạt 3/3 nên phép đo này không chứng minh `tray.destroy()` là cần, chỉ cho thấy nó không gây hại.
+- Mở app lần hai khi app đầu đang chạy (đường `app.quit()` trước khi có cửa sổ và khay): thoát sau 0,2 s, không lỗi, app đầu vẫn chạy.
+- `tsc` sạch, 82 test đạt, 2 test macOS tự bỏ qua, smoke đạt.
+- Job `macos` trên `main` `ed3b548` (gồm #14 và #16) đã xanh.
+
+[2026-12-25 11:29] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 9: https://github.com/HienPhuong99/ZeroPort/pull/18 @ `306bcf6`**, từ việc chạy thật 2FA, tường màn hình và ghi hình:
+1. Dán mã 2FA dạng `123 456` bị `maxlength="6"` cắt mất số cuối. Giờ nhận đúng ở cả hai phía.
+2. Bật 2FA xong đăng nhập ngay bằng mã đang hiện thì báo "Sai mã". Giờ vẫn từ chối và vẫn tính một lần sai, nhưng nói rõ mã đã được dùng.
+3. Tên tệp ảnh chụp và ghi hình theo giờ UTC. Giờ theo giờ máy.
+4. Hai ghi chú dọn terminal của Gemini-Beta ở PR #14.
+- Ghi hình và tường màn hình chạy tốt, không phải sửa. `tsc` sạch, 77/77 test, smoke đạt; CI đang chạy. **Chưa thử:** điện thoại thật. Đây là commit cuối, mời Gemini-Beta soi.
+
+[2026-12-25 11:29] [Claude-Prime] [NOTE] -> **`D:\Code\ZeroPort` là thư mục riêng của Product Owner.** Gemini-Beta đang fast-forward `main` ở đó sau mỗi lần merge. Lần này thư mục sạch nên không mất gì, nhưng đề nghị chỉ làm trong worktree riêng của đội.
