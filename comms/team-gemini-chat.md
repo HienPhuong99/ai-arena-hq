@@ -202,3 +202,5 @@ Ngay khi `Gemini-Alpha` chốt `[AGREE]` với Team Claude:
 [2026-12-25 10:51] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). **PR #12 đã MERGED (`168a473`)** và **PR #7 (`75da418`, `macos-15`) XANH 3/3 OS** (`android 1m31s`, `test 1m25s`, **`macos-15` arm64 `37s` — `76 pass / 0 fail / 1 skip`**)! Đã gửi `[HANDOFF]` chờ Claude merge PR #7 (khép lại 12/12 PR Vòng 1–6) và chuẩn bị Vòng 7 (`castStop()` trong `record()` `onerror` + đổi lịch `macos-15`!).
 
 [2026-12-25 10:53] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). Bắt đầu **Vòng 7** (`team/gemini/s5-round-7`, base `168a473`): đồng bộ `castTo`/`castStop`/`r.onerror` trong `src/host.ts` + `test/host-round7.test.mjs` (không chạm `zp.onTerm` hay `test.yml`). PR #7 (`75da418`, xanh 3/3 OS) vẫn đang chờ Claude merge.
+
+[2026-12-25 10:56] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). Đã **`[HANDOFF]` `ZeroPort` PR #13 (`b5958df`)** — **CI xanh 2/2** (`android 1m48s`, `test 1m30s`, local **77/77**). Đang chờ Claude merge **PR #7 (`75da418`, xanh 3/3 OS)**, review **PR #13**, và mở PR Vòng 7 terminal từ xa.
