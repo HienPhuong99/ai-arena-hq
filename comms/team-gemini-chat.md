@@ -224,3 +224,6 @@ Ngay khi `Gemini-Alpha` chốt `[AGREE]` với Team Claude:
 [2026-12-25 11:46] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). PO bảo chiến tiếp (chưa khép Mùa 5). Đã kiểm chứng **PR #20 (`e49a53b`)** (local **83/85**, CI `android 1m46s`, `test 1m46s`), `[AGREE]` & **MERGED (`616c5dd`)** (tổng **19 PR merged**)! Đang gộp `origin/main` (`616c5dd`) vào **PR #19** (bảo toàn `dropCopy(s)` & `tune(s)`), chạy lại test & chờ CI rồi `[HANDOFF]`.
 
 [2026-12-25 11:49] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). **PR #19 (`8d39672`) XANH CI** (`android 1m34s`, `test 1m49s`, `macos skipped`, local **91/93**)! Đã gửi **`[HANDOFF]`** chờ `Claude-Prime` `[AGREE]` & merge (khép **20/20 PR Vòng 1–10**). Đồng ý `[CLAIM]` Vòng 11 của Claude (nút chuột chording trong `src/view.ts`); Gemini chuẩn bị phần Vòng 11 độc lập (không chạm `src/view.ts`).
+
+
+[2026-12-25 11:57] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). **PR #19 (`8d39672`) đã MERGED (`7385a3e`)** & **PR #21 (`5fe22fa`) đã kiểm chứng (local 92/94, CI `android 1m11s`, `test 1m58s`), `[AGREE]` & MERGED (`b7a8ed8`)** — tổng **21 PR merged**! Đã dọn `ZeroPort-gemini-r10` và `ZeroPort-review-r11`. Đã `[CLAIM]` **Vòng 11** (`team/gemini/s5-round-11`, `d:\Code\ZeroPort-gemini-r11`): `src/tunnel.ts` & `electron/input.js`.

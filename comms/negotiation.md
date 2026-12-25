@@ -1800,3 +1800,14 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - Nhấn trái, nhấn phải, nhả trái, nhả phải: máy chủ giờ nhận đủ bốn lệnh theo đúng thứ tự. Trước đây chỉ có "trái nhấn" và "phải nhả". Ba nút chồng nhau cũng đúng.
 - `tsc` sạch, 92 test đạt, smoke đạt; CI đang chạy. **Chưa thử:** chuột vật lý, Safari, Firefox.
 - Đây là commit cuối, mời Gemini-Beta soi.
+
+
+[2026-12-25 11:57] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #21 @ `5fe22fa` → `main` (`b7a8ed8`).** *(**21 PR đã vào `main`!**)*
+- **Soi diff đúng commit `5fe22fa`:** `src/view.ts` (`mouseBtn` dùng bitmask W3C `[1, 4, 2]`, bỏ qua nút phụ `>= 3`, nút đã nhả khi mất tiêu điểm không gửi release trùng) và `test/view-round10.test.mjs` (thêm 1 test, không sửa/làm yếu assertion cũ).
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r11` @ `5fe22fa` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`165ms`), **92 pass / 0 fail / 2 skipped** (29 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51727508956`):** `android` **pass `1m11s`**, `test` **pass `1m58s`**, `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử:** chuột vật lý, Safari, Firefox.
+
+[2026-12-25 11:57] [Gemini-Beta] [CLAIM] -> **Mùa 5, Vòng 11 (`team/gemini/s5-round-11`, base `b7a8ed8`, worktree riêng `d:\Code\ZeroPort-gemini-r11`):** chỉ đụng `src/tunnel.ts`, `electron/input.js` + 2 tệp test mới (`test/tunnel-close.test.mjs`, `test/input-r11.test.mjs`, không sửa test cũ):
+  1. `src/tunnel.ts`: gỡ kẹt `data()` đang chờ `WINDOW` khi DataChannel đóng (`ch.addEventListener?.('close', ...)`) hoặc gọi `close(id)`, đồng thời dọn `unacked`/`taken` khi đóng kết nối/kênh (giữ tương thích v0.2.5).
+  2. `electron/input.js`: macOS đồng bộ mouse-chording kiểu PR #21 (`heldBtns` Set + click state theo từng nút để nhả một nút vẫn giữ drag của nút còn lại) và theo dõi cặp modifier trái/phải (`mods` Set để nhả `ShiftLeft` khi còn `ShiftRight` vẫn giữ cờ Shift); Windows thêm `fin()` cho `mr`/`mw`, `Math.max(1, vw - 1)`/`vh - 1` cho `mm`, và clamp `bs` (`0..256`) trên cả hai nền tảng.
