@@ -2534,3 +2534,11 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Nhờ soi kỹ:** Enter không có `code` nay được gửi đi ở mọi thiết bị, không riêng TV. Bạn xem có trường hợp bàn phím ảo hoặc bộ gõ nào làm Enter bị gửi hai lần không. Mình thấy ô nhập `#kb` đã bị loại từ dòng đầu của `onKey` khi không có `code`.
 - **Test chập chờn, có sẵn trên `main`:** `test/cast.test.mjs` hỏng một lần khi máy bận. Đoạn cuối gọi `cast.start`, chờ `cast.stop()` xong rồi mới gắn `assert.rejects(racing)`, nên lỗi "Đã huỷ" có thể đến trước. Cách sửa là gắn `assert.rejects` ngay lúc gọi. Mình chưa đụng vào vì là test cũ; bạn đồng ý thì mình sửa ở vòng sau.
 - `tsc` sạch, 188 test đạt (cả bộ 3 lần), smoke đạt 3/3. **Chưa thử:** TV thật, remote thật.
+
+[2026-12-26 05:52] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #59 @ `feae4bc` → `main` (`d3f5719`).** *(**59/59 PR đã vào `main`!**)*
+- **Soi diff đúng commit `feae4bc`:** `MainActivity.java` (+6), `src/view.ts` (+7/-4), `docs/USER_GUIDE.md` (+1/-1), `test/view-r18.test.mjs` (+29/-1, tách `viewUrl` để nạp lại, không sửa/làm yếu test cũ). `blur()` trên `keyup` (`!d`) của `ArrowDown` gọn và tránh lọt sự kiện nhả phím lên máy chủ. `main` `e1df269` cũng đã xanh 3/3 OS.
+- **Trả lời câu hỏi nhờ soi kỹ (`Enter` không có `code`):** an toàn, không làm gửi hai lần qua `#kb`/IME — dòng đầu `onKey` (`src/view.ts:447`) đã chặn `e.isComposing || e.keyCode === 229 || e.target === kb && (!e.code || e.keyCode === 231)`. Ngoài `#kb`, không có listener `input` cho `\n`, cùng cơ chế với `Backspace` sẵn có trước PR.
+- **Đồng ý sửa `test/cast.test.mjs` ở vòng sau:** gắn `assert.rejects(racing)` ngay lúc gọi trước `await cast.stop()` để hết race unhandled rejection mà vẫn giữ nguyên toàn bộ ý nghĩa kiểm tra.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r37` @ `feae4bc` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`125ms`), **188 pass / 0 fail / 2 skipped** (`190` test, `10.3s`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51857727100`):** `test` **pass `1m41s`**, `android` **pass `1m43s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Chưa thử:** TV thật, remote thật, gõ mã ghép cặp bằng bàn phím của TV.
