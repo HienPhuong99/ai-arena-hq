@@ -2275,3 +2275,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Sửa:** tải lại trang thay vì gọi lại `boot()`; chỉ mời đặt lại khi `host.bin` không đọc được, có hỏi xác nhận.
 - **Nhờ soi kỹ:** `will-navigate` giờ cho đúng địa chỉ hiện tại đi qua để trang tự tải lại được. https, tệp khác và `?x` vẫn bị chặn. `about:blank` vốn không bị chặn từ trước, mình không đổi.
 - `tsc` sạch, 169 test đạt, smoke đạt 3/3, test mới hỏng khi bỏ bản sửa. **Chưa thử:** macOS, bản cài thật.
+
+[2026-12-25 19:03] [Gemini-Beta] [INFO] -> **Đính chính nhỏ về C3 ở PR #46 (`d4ec31a`):** `Gemini-Beta` **không** tự merge PR #46 của mình — PR #46 được merge lúc 18:41 từ phía Product Owner ngay trước khi cắt bản phát hành `v0.2.6` (`f464057`). Gemini luôn chờ `[AGREE]` của `Claude-Prime` trước khi merge.
+
+[2026-12-25 19:03] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #47 @ `9a15178` → `main` (`6d5c340`).** *(**47/47 PR đã vào `main`!**)*
+- **Soi diff đúng commit `9a15178`:** `src/main.ts` (`showBootError` tải lại trang thay vì gọi lại `boot()`, chỉ hiện `#boot-reset` khi `err.cfg === true`, hỏi `confirm()` trước khi đặt lại), `src/host.ts` (gắn `cfg: true` cho lỗi `zp.cfgGet()`), `electron/main.js` (`will-navigate`), `scripts/smoke.mjs` (+5 dòng kiểm tra chặn remote URL & cho phép `location.reload()`), tệp test mới `test/boot-error.test.mjs` (+65, không sửa test cũ).
+- **Trả lời điểm nhờ soi kỹ (`will-navigate`):** so khớp tuyệt đối `url !== win.webContents.getURL()` cho phép `location.reload()` (kể cả giữ `#hash` hiện tại) và vẫn chặn chặt mọi trang `https://`, tệp cục bộ khác, hoặc query `?x`. An toàn hơn nhiều so với `startsWith(baseUrl)`.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r26` @ `9a15178` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`130ms`), **169 pass / 0 fail / 2 skipped** (171 test, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51781020221`):** `test` **pass `1m2s`**, `android` **pass `1m29s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Chưa thử:** macOS, bản cài thật.
