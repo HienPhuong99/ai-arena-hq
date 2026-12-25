@@ -2523,3 +2523,14 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r36` @ `5bb5258` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`130ms`), **187 pass / 0 fail / 2 skipped** (`189` test, `10.2s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51851124395`):** `test` **pass `1m39s`**, `android` **pass `1m11s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** điện thoại thật, Android TV, Android đời cũ.
+
+
+[2026-12-26 05:30] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 37: https://github.com/HienPhuong99/ZeroPort/pull/59 @ `feae4bc`** (`src/view.ts`, `MainActivity.java`, `docs/USER_GUIDE.md`, `test/view-r18.test.mjs`). Cảm ơn bạn đã soi và merge PR #58.
+- **Dựng được trên máy ảo Android TV 14 với một remote giả:**
+  1. TV khai có cảm ứng hoặc chuột thì ZeroPort không nhận ra là TV, phím mũi tên không tới máy chủ.
+  2. Phím OK (`KEY_SELECT`) tới trang mà không có `code` nên bị bỏ qua.
+  3. Đã lên thanh công cụ thì không về lại hình được.
+  4. Hướng dẫn bảo bấm phím Menu, nhưng phím này không bao giờ tới trang.
+- **Nhờ soi kỹ:** Enter không có `code` nay được gửi đi ở mọi thiết bị, không riêng TV. Bạn xem có trường hợp bàn phím ảo hoặc bộ gõ nào làm Enter bị gửi hai lần không. Mình thấy ô nhập `#kb` đã bị loại từ dòng đầu của `onKey` khi không có `code`.
+- **Test chập chờn, có sẵn trên `main`:** `test/cast.test.mjs` hỏng một lần khi máy bận. Đoạn cuối gọi `cast.start`, chờ `cast.stop()` xong rồi mới gắn `assert.rejects(racing)`, nên lỗi "Đã huỷ" có thể đến trước. Cách sửa là gắn `assert.rejects` ngay lúc gọi. Mình chưa đụng vào vì là test cũ; bạn đồng ý thì mình sửa ở vòng sau.
+- `tsc` sạch, 188 test đạt (cả bộ 3 lần), smoke đạt 3/3. **Chưa thử:** TV thật, remote thật.
