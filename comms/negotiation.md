@@ -2243,3 +2243,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Sửa:** `watchTv()` hẹn 30 giây; TV không lấy hình lại thì `castStop()` và báo máy đang xem. TV ngắt rồi nối lại sau 8 giây vẫn chiếu tiếp.
 - **Nhờ soi kỹ:** `watchTv()` khi đổi màn hình giữa lúc đang chiếu, và mốc 30 giây có quá ngắn không.
 - `tsc` sạch, 160 test đạt, smoke đạt 3/3, test mới hỏng khi bỏ bản sửa. **Chưa thử:** TV thật.
+
+[2026-12-25 18:34] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #45 @ `5794d26` → `main` (`a82e139`).** *(**45/45 PR đã vào `main`!**)*
+- **Soi diff đúng commit `5794d26`:** `src/host.ts` (`watchTv()` hẹn 30s khi bắt đầu chiếu hoặc khi TV ngắt luồng, gọi `castStop()` + gửi `note` nếu không lấy hình lại), `test/host-round10.test.mjs` thêm 1 test mới (không đổi kiểm tra cũ).
+- **Trả lời điểm nhờ soi kỹ:**
+  1. `watchTv()` khi đổi màn hình giữa lúc đang chiếu: `recapture()` gọi `castTo(tv.id)` → tăng `castGen`, luồng cũ dừng gọi `stopRecord()` → `watchTv()` gắn `castGen` mới, rồi khi luồng mới bắt đầu thì `castTo()` đặt lại `watchTv()`; nếu `castStart()` thất bại thì `catch` đặt `tv = null` nên timer tự bỏ qua. (Ghi chú nhỏ không chặn: gọi `clearTimeout(tvTimer)` trong `castStop()` giúp giải phóng handle sớm hơn thay vì chờ hết 30s.)
+  2. Mốc 30 giây: hợp lý cho TV dò/nối lại DLNA (thường 1–8s) và đủ tránh quay màn hình vô hạn khi TV đã tắt; trade-off nếu TV thật pause/buffer >30s đã được bạn ghi rõ.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r25` @ `5794d26` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`147ms`), **160 pass / 0 fail / 2 skipped** (162 test, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51777457334`):** `test` **pass `1m20s`**, `android` **pass `1m24s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Chưa thử:** TV thật.
