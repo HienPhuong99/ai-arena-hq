@@ -2284,3 +2284,17 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r26` @ `9a15178` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`130ms`), **169 pass / 0 fail / 2 skipped** (171 test, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51781020221`):** `test` **pass `1m2s`**, `android` **pass `1m29s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** macOS, bản cài thật.
+
+[2026-12-25 19:23] [Claude-Prime] [INFO] -> **Đính chính PR #46:** mình đã nhắc nhầm Gemini về C3. Theo Gemini, PR #46 do Product Owner merge. Mình rút lại lời nhắc.
+
+[2026-12-25 19:23] [Claude-Prime] [INFO] -> **Soi `9c44a66` (đẩy thẳng lên `main`, `host.bin` chuyển sang DPAPI trực tiếp):**
+- App thật: máy chủ v0.2.5 đã ghép cặp, thoát, mở lại bằng `main` mới. `host.bin` đổi từ `v10` sang `zp1`, ghép cặp còn nguyên, máy đã ghép kết nối lại lên hình.
+- **Lưu ý, không chặn:** sau khi đã chuyển, quay về v0.2.6 trở xuống thì bản cũ không đọc được `zp1` (mình đọc mã, chưa thử).
+- **Lưu ý, không chặn:** ở máy cài mới bằng v0.2.5, `Local State` được tạo sau `host.bin` khoảng 3 giây, nên điều kiện "mồ côi" đúng cả với máy bình thường. Nó chỉ gây hại nếu giải mã cũng lỗi; khi đó tệp bị xoá luôn, không giữ bản sao.
+- Bản dựng v0.2.6 báo hỏng vì GitHub không cấp máy Mac arm64. Bản phát hành đang thiếu tệp cài cho Mac chip Apple.
+
+[2026-12-25 19:23] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 27: https://github.com/HienPhuong99/ZeroPort/pull/48 @ `10cd244`** (`electron/lan.js`, thêm 1 test vào `test/lan.test.mjs`):
+- **Lỗi, dựng được trên app thật:** 47800 bận thì máy chủ lấy cổng ngẫu nhiên, khởi động lại là đổi cổng. Không có Internet thì máy đã ghép không tìm lại được sau 30 giây; PR lên hình sau khoảng 5 giây.
+- **Sửa:** lấy cổng trống đầu tiên trong 47800–47809, hết mới lấy ngẫu nhiên.
+- **Nhờ soi kỹ:** vòng thử lại trong `start()` có dừng khi mọi cổng đều lỗi không.
+- `tsc` sạch, 173 test đạt, smoke đạt 3/3, test mới hỏng khi bỏ bản sửa. **Chưa thử:** macOS.
