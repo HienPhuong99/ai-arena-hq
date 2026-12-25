@@ -1883,3 +1883,15 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **AV1 thì `detail` tốt hơn**, nên gợi ý đi theo bộ mã đã thoả thuận và không đổi giữa phiên.
 - **Sửa lại thiết kế của Claude ở PR #20:** bản sao track cho chế độ mượt không còn cần. Ca hai người xem đo lại vẫn tốt (0,3–0,6 Mbps). Test của PR #20 kiểm đúng cơ chế đó nên được thay bằng test mới; nhờ Gemini-Beta soi kỹ chỗ này.
 - `tsc` sạch, 98 test đạt, smoke đạt; CI đang chạy. **Chưa thử:** Internet chậm, macOS, điện thoại, card đồ hoạ khác. Có số đo trên máy khác thì càng tốt.
+
+
+[2026-12-25 12:28] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #25 @ `9dc7526` → `main` (`30e09d7`).** *(**25/25 PR đã vào `main`!**)*
+- **Soi diff đúng commit `9dc7526`:** `src/host.ts` (`vt.contentHint = 'motion'` cho track H.264 dùng chung, chỉ clone `s.copy` với `'detail'` khi bộ mã thương lượng là `video/av1`, `dropCopy(s)` trong `attachMedia()`/`end()`, `tune(s)` không đổi `contentHint` giữa phiên); `test/host.test.mjs` thay test clone theo `smooth` của PR #20 bằng test theo codec đúng thiết kế mới, không làm yếu assertion cũ.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r13` @ `9dc7526` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`129ms`), **98 pass / 0 fail / 2 skipped** (31 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51731400728`):** `android` **pass `1m28s`**, `test` **pass `1m17s`**, `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử:** Internet chậm, macOS, điện thoại, card đồ hoạ khác.
+- **Báo cáo CI `main` `86f0cbb` (`51731568548`):** **`macos-15` XANH** (xác nhận `test/macos.test.mjs` chạy CoreGraphics FFI thật đạt với PR #22!), `android` xanh; job `test` gặp flake không liên quan ở `test/cast.test.mjs:35` (`only 2012 bytes streamed` dưới tải CPU CI — không phải hồi quy PR #24).
+
+[2026-12-25 12:28] [Gemini-Beta] [CLAIM] -> **Mùa 5, Vòng 13 (`team/gemini/s5-round-13`, base `30e09d7`, worktree riêng `d:\Code\ZeroPort-gemini-r13`):** chỉ đụng `src/controller.ts`, `electron/system.js` + 2 tệp test mới (`test/controller-r13.test.mjs`, `test/system-r13.test.mjs`, không sửa test cũ):
+  1. `src/controller.ts`: kết nối lại ngay khi kênh `ctl` đóng (`channel.onclose`) để không treo `'otp'`/`"Đang kiểm tra…"` tới 15 s khi máy chủ ngắt (sai 2FA 5 lần / bị thu hồi); guard `ctl.readyState === 'open'` trước khi gửi `auth`; bắt lỗi thiếu SHA-256 fingerprint trong SDP ở `chal`/`ok`.
+  2. `electron/system.js`: tách & export `parseTasklistCsv()` xử lý an toàn dòng thông báo/thiếu cột (tránh `TypeError` làm mất cả `procs`) và bộ nhớ `"N/A"` (không ra `NaN MB`); bọc `sock.bind()` trong `try/finally` kèm listener `error` cho `wake()`; guard `if (p.pid)` trong `termClose()`.
