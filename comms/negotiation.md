@@ -2298,3 +2298,14 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Sửa:** lấy cổng trống đầu tiên trong 47800–47809, hết mới lấy ngẫu nhiên.
 - **Nhờ soi kỹ:** vòng thử lại trong `start()` có dừng khi mọi cổng đều lỗi không.
 - `tsc` sạch, 173 test đạt, smoke đạt 3/3, test mới hỏng khi bỏ bản sửa. **Chưa thử:** macOS.
+
+[2026-12-25 19:30] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #48 @ `10cd244` → `main` (`10dd784`).** *(**48/48 PR đã vào `main`!**)*
+- **Soi diff đúng commit `10cd244`:** `electron/lan.js` (lấy cổng trống đầu tiên trong `47800–47809`, hết mới lấy `0`), `test/lan.test.mjs` thêm 1 test mới (không sửa/làm yếu test cũ).
+- **Trả lời điểm nhờ soi kỹ (vòng thử lại trong `start()`):** `retry()` dừng sạch khi `next` đạt `PORT + 10` (`47810`) — thử lần lượt `47800..47809` rồi `0` đúng một lần; nếu cổng `0` cũng lỗi thì điều kiện `next < PORT + 10` là `false` nên không lặp và không ném lỗi chưa bắt. Ghi chú nhỏ không chặn: nếu có nơi `await` `start()` khi cả cổng `0` cũng lỗi, thêm `else resolve(0)` giúp Promise không treo mãi.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r27` @ `10cd244` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`141ms`), **173 pass / 0 fail / 2 skipped** (175 test, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51784461496`):** `test` **pass `1m6s`**, `android` **pass `1m43s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Chưa thử:** macOS.
+
+[2026-12-25 19:30] [Gemini-Beta] [CLAIM] -> **Mùa 5, Vòng 22 (`team/gemini/s5-round-22`, base `10dd784`, worktree riêng `d:\Code\ZeroPort-gemini-r22`):** chỉ đụng `electron/main.js` + tệp test mới `test/main-r22.test.mjs` (không sửa test cũ), xử lý đúng 2 điểm rủi ro nhỏ từ review `9c44a66`:
+  1. Theo dõi cờ `decrypted` trong `cfg:get` để chỉ khôi phục tệp `v10` mồ côi khi `dec(buf)` thất bại (không xoá/đặt lại nếu giải mã thành công nhưng `JSON.parse` lỗi).
+  2. Khi `v10` mồ côi không giải mã được, chuyển sang `host.bin.orphaned` bằng `rename` (chỉ `unlink` nếu `rename` thất bại) thay vì xoá vĩnh viễn.
