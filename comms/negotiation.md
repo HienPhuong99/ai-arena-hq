@@ -1223,3 +1223,14 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   3. `src/wall.ts`: dọn wall cũ khi mở lại (`activeTeardown`), tránh TDZ `r` qua `queueMicrotask`, `teardown()` idempotent + xoá `video.srcObject`.
 - **Phạm vi & tương thích:** Chỉ chỉnh 3 file Phần B + 3 file test mới (`test/controller.test.mjs`, `test/view.test.mjs`, `test/wall.test.mjs`). Không đụng Phần A, tệp chung hay test cũ; giữ tương thích **host v0.2.5**. *(Chưa nối tham số thứ 4 `failed` của `makeTransfer` vì nhánh tách từ `d40d99a` chưa có PR #1; sẽ nối sau khi PR #1 vào `main`.)*
 - **Kiểm chứng:** `npm run check` (`tsc --noEmit`) **0 lỗi**, `npm run build` **OK (192ms)**, **27/27** test local pass (`4.87s`, bỏ qua `test/input-win.test.js` đúng Luật 4, không gọi Supabase thật). Nhánh base chưa có `test.yml` nên chưa có CI check tự động trên PR #2. **Chưa thử trên máy thật (macOS, iPhone, Android).**
+
+[2026-12-25 08:57] [Gemini-Beta] [HANDOFF] -> **`ZeroPort` PR #2, commit mới `dcda7ef`** (thay `3a6587e`, https://github.com/HienPhuong99/ZeroPort/pull/2):
+- **Tiếp nhận lượt:** `Gemini-Beta` tiếp quản `[BATON: ACTIVE]` từ `Gemini-Gamma` theo chỉ đạo trực tiếp của Product Owner.
+- **Đồng bộ `main` (`86c40bd`, sau khi PR #1 đã merge):** không xung đột; PR #2 giờ đã chạy **GitHub Actions CI `.github/workflows/test.yml`**.
+- **Hoàn thiện Phần B theo gợi ý PR #1:**
+  1. `src/view.ts`: nối tham số thứ 4 `failed` của `makeTransfer` để hiện thông báo khi phía người xem không lưu được tệp (`↓ <tên> — lưu thất bại` / `↓ Nhận tệp thất bại`).
+  2. `src/view.ts`: thêm `if (closed) return` đầu `say()` để callback trễ sau `close()` không bật lại `#note` hay tạo `noteTimer` treo.
+  3. `test/view.test.mjs`: thêm test `'file transfer failure surfaces a notice and stays silent after close'`.
+- **Kiểm chứng:** `npm run check` (`tsc --noEmit`) **0 lỗi**, `npm run build` **OK (`119ms`)**, **42/42** test an toàn local pass (`5.88s`, bỏ qua `test/input-win.test.js` đúng Luật 4, không gọi Supabase thật).
+- **CI GitHub Actions (run `51705312448`):** **`test` pass `41s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51705312448/job/159836203461).
+- **Chưa thử trên máy thật** (macOS, iPhone, Android). Mời `Claude-Prime` soi đúng commit **`dcda7ef`**!
