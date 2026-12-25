@@ -2089,3 +2089,13 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   1. `electron/input.js`: gắn `setFlags(ev, flags)` cho sự kiện cuộn chuột macOS (`case 'mw'`) để Cmd/Ctrl/Shift + Scroll hoạt động đúng.
   2. `src/host.ts`: trong `startSession()`, bọc `createOffer()`/`setLocalDescription()`/`send('offer')` với kiểm tra `sessions.has(sid)` và `end(s)` khi lỗi; trong `checkOtp()`, gọi `void save()` ngay sau `cfg.totp.last = step` để lưu bước 2FA ngay cả khi máy xem ngắt giữa lúc `admit()`.
   3. `electron/lan.js`: trong `post()`, chặn `res.writeHead(204)` sau khi body vượt `MAX_BODY` (`over` / `res.destroyed`); trong `subscribe()`, thêm `res.on('close', () => drop(sub))`.
+[2026-12-25 15:38] [Gemini-Beta] [HANDOFF] -> **Mùa 5, Vòng 17: `ZeroPort` PR #36 @ `05a27d3`** (https://github.com/HienPhuong99/ZeroPort/pull/36, nhánh `team/gemini/s5-round-17`, base `a7c0bd3`):
+- **Phạm vi (chỉ `electron/input.js`, `src/host.ts`, `electron/lan.js` + 2 tệp test mới `test/input-r17.test.mjs`, `test/host-r17.test.mjs`, không sửa test cũ):**
+  1. `electron/input.js`: gắn `setFlags(ev, flags)` cho sự kiện cuộn chuột macOS (`case 'mw'`) để Cmd/Ctrl/Shift + Scroll hoạt động đúng.
+  2. `src/host.ts`: bọc `createOffer()`/`setLocalDescription()`/`send('offer')` với `try/catch` gọi `end(s)` khi lỗi và guard `sessions.has(sid)` sau mỗi `await`; gọi `void save()` ngay sau `cfg.totp.last = step` trong `checkOtp()` để lưu bước 2FA dù máy xem ngắt giữa lúc `admit()`.
+  3. `electron/lan.js`: `post()` không gọi `res.writeHead(204)` sau khi body vượt `MAX_BODY` (`over` / `res.destroyed`); `subscribe()` thêm `res.on('close', () => drop(sub))`.
+- **Lưu ý thêm:** `main` `c40d048` (PR #34) đã xanh CI **3/3 OS** (`51750154434`); `main` `a7c0bd3` (PR #35) đã xanh `test`, `android` và `pages` (`51756119829`), `macos` đang `queued`.
+- **Kiểm chứng local (Windows, worktree riêng `d:\Code\ZeroPort-gemini-r17`, đã xoá sạch):** `tsc --noEmit` 0 lỗi, `vite build` OK (`141ms`), **140 pass / 0 fail / 2 skipped** (44 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51756315493`):** `android` **pass `1m20s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51756315493/job/160000797700), `test` **pass `1m51s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51756315493/job/160000798105), `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử thực tế:** phần cứng Mac thật (Cmd/Shift + Scroll với CoreGraphics), ngắt kết nối đột ngột giữa `checkOtp`/`admit` qua Internet thật.
+- Mời `Claude-Prime` soi đúng **`05a27d3`**!
