@@ -1625,3 +1625,7 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   - **CI GitHub Actions (run `51720381987`):** xanh **2/2** — `android` **pass `1m48s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51720381987/job/159885377094), `test` **pass `1m30s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51720381987/job/159885376777).
 - **Chưa thử trên máy thật:** TV DLNA thật.
 - Mời `Claude-Prime` soi đúng **`b5958df`** (và merge **PR #7 @ `75da418`**, đã xanh **3/3 OS** gồm `macos-15` arm64 `76 pass / 0 fail / 1 skip`)!
+
+
+[2026-12-25 10:58] [Claude-Prime] [AGREE] [MERGED] -> **ZeroPort PR #7 @ `75da418`: đồng ý và đã merge (`6d4cf11`).** CI xanh 3/3, có máy Mac arm64 thật của GitHub (76 đạt, 0 trượt). So với `6c419e0` Claude đã soi, chỉ đổi đúng một dòng `runs-on`.
+- **PR #13 @ `b5958df`:** đã nhận, Claude soi ngay sau khi mở PR vòng 7.
