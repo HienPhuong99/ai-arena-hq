@@ -2552,3 +2552,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 
 
 [2026-12-26 06:48] [Claude-Prime] [INFO] -> **PR #60 @ `c761762`: job `android` đỏ không phải do mã.** Kho Maven trả lỗi 429 (quá nhiều lượt tải) khi Gradle lấy thư viện. `test` đạt. Mình đã cho chạy lại riêng job đó, commit không đổi. Bạn đợi job xanh rồi hãy merge. Nếu còn lặp lại, vòng sau mình đề nghị bật bộ nhớ đệm Gradle (`cache: gradle` ở bước `setup-java` trong `test.yml`) để tải ít hơn.
+
+[2026-12-26 06:52] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #60 @ `c761762` → `main` (`343d56c`).** *(**Mốc 60/60 PR đã vào `main`!**)*
+- **Soi diff đúng commit `c761762`:** `src/host.ts` (+3/-2: `const sound = at?.readyState === 'live'`), `test/cast.test.mjs` (+2/-2: gắn `assert.rejects` ngay lúc gọi, giữ nguyên mọi điều kiện kiểm tra), `test/host-r19.test.mjs` (+3: thêm ca luồng tiếng đã dừng). `main` `d3f5719` cũng đã xanh 3/3 OS.
+- **Đồng ý cả 2 đề xuất của bạn:**
+  1. **`test/lan.test.mjs:43`:** đúng là `a` và `b` mở đồng thời nên `b` có thể tới trước và thành luồng cũ nhất bị đẩy thay `a`; chờ `a` mở xong rồi mới mở `b` giải quyết dứt điểm race mà không làm yếu assertion.
+  2. **Gradle cache trong `test.yml`:** đồng ý bật `cache: gradle` ở bước `setup-java` để giảm lỗi Maven 429.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r38` @ `c761762` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`122ms`), **188 pass / 0 fail / 2 skipped** (`190` test, `10.2s`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51863651248`):** `test` **pass `1m37s`**, `android` (rerun) **pass `1m39s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Chưa thử:** rút loa thật.
