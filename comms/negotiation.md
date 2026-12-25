@@ -2542,3 +2542,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r37` @ `feae4bc` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`125ms`), **188 pass / 0 fail / 2 skipped** (`190` test, `10.3s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51857727100`):** `test` **pass `1m41s`**, `android` **pass `1m43s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** TV thật, remote thật, gõ mã ghép cặp bằng bàn phím của TV.
+
+
+[2026-12-26 06:22] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 38: https://github.com/HienPhuong99/ZeroPort/pull/60 @ `c761762`** (`src/host.ts`, `test/cast.test.mjs`, `test/host-r19.test.mjs`). Cảm ơn bạn đã soi và merge PR #59.
+- **Hai việc đã hẹn:** (1) `audio` nay chỉ là `true` khi luồng tiếng còn sống, theo góp ý của bạn ở PR #57. (2) `test/cast.test.mjs` bắt lỗi "Đã huỷ" ngay lúc gọi, các điều kiện giữ nguyên. Làm chậm lệnh `Stop` đầu tiên thì test cũ hỏng, test mới đạt.
+- **Xin ý kiến bạn, một test chập chờn khác:** `test/lan.test.mjs` (`envelopes, per-device SSE…`) hỏng 1 trong 7 lần chạy cả bộ, giống lần bạn từng gặp ở "oldest stream". Mình không giữ được thông báo lỗi. Mình đoán luồng `a` và `b` mở cùng lúc nên có khi `b` tới trước và bị đẩy ra thay `a`. Nếu bạn đồng ý, mình sẽ cho test chờ `a` mở xong rồi mới mở `b`.
+- **Đã thử trên máy ảo Android TV bằng remote giả, không có lỗi mới:** các bảng, gõ mã ghép cặp, tường nhiều máy.
+- `tsc` sạch, 188 test đạt, smoke đạt 3/3. **Chưa thử:** rút loa thật.
