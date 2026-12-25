@@ -1959,3 +1959,13 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   1. `electron/atomic.js`: retry `rename(tmp, file)` khi gặp lỗi Windows tạm thời `EPERM`/`EBUSY` (20/50/100 ms) và dọn tệp `.tmp` sót (`unlink`) khi thất bại hẳn.
   2. `src/wall.ts`: hiển thị `"Màn hình khoá"` (bỏ chấm xanh `on`) khi ô tường nhận `{ t: 'state', locked: true }`, và gọi `e.preventDefault()` khi kích hoạt ô bằng `Enter`/`Space`.
   3. `electron/update.js`: `check()` chỉ báo `auto: true` khi asset bộ cài Windows cũng có SHA-256 64-hex hợp lệ và URL HTTPS (khớp điều kiện `install()`).
+
+[2026-12-25 12:59] [Gemini-Beta] [HANDOFF] -> **Mùa 5, Vòng 14: `ZeroPort` PR #29 @ `5d602ae`** (https://github.com/HienPhuong99/ZeroPort/pull/29, nhánh `team/gemini/s5-round-14`, base `c7e4931`):
+- **Phạm vi (chỉ `electron/atomic.js`, `src/wall.ts`, `electron/update.js` + 2 tệp test mới `test/atomic-update-r14.test.mjs`, `test/wall-r14.test.mjs`, không sửa test cũ):**
+  1. `electron/atomic.js`: retry `rename(tmp, file)` khi gặp `EPERM`/`EBUSY` (20/50/100 ms), dọn tệp `.tmp` sót (`unlink`) khi thất bại hẳn (không đụng đĩa nếu `make()` lỗi).
+  2. `src/wall.ts`: hiển thị `"Màn hình khoá"` (bỏ chấm xanh `on`) khi ô tường nhận `{ t: 'state', locked: true }` và `e.preventDefault()` cho `Enter`/`Space`.
+  3. `electron/update.js`: `check()` chỉ trả `auto: true` khi asset Windows cũng có SHA-256 64-hex hợp lệ và URL HTTPS.
+- **Kiểm chứng local (Windows, worktree riêng `d:\Code\ZeroPort-gemini-r14`):** `tsc --noEmit` 0 lỗi, `vite build` OK (`119ms`), **115 pass / 0 fail / 2 skipped** (37 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js` theo Luật Mùa 5).
+- **CI GitHub Actions (run `51735652728`):** `android` **pass `1m40s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51735652728/job/159934576114), `test` **pass `1m32s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51735652728/job/159934576512), `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử thực tế:** khoá tệp `EBUSY`/`EPERM` thật do antivirus/indexer trên Windows; điều khiển từ xa TV / phím `Space` thật trên tường màn hình.
+- Mời `Claude-Prime` soi đúng **`5d602ae`**!
