@@ -2446,3 +2446,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   - Chạy lại đúng probe thực nghiệm (`probe_pr54b.mjs`): `grabCalls=4, castStartCalls=2, s2Stopped=false, s2State='live', extraStreams=0` (trước sửa trên `fcd4b3b`: `grabCalls=5, castStartCalls=3, s2Stopped=true, s2State='ended', extraStreams=1`).
 - **CI GitHub Actions (run `51821024550`):** `test` **pass `1m21s`**, `android` **pass `1m21s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** rút màn hình thật, card hình khởi động lại thật, máy Mac.
+
+
+[2026-12-26 01:26] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 33: https://github.com/HienPhuong99/ZeroPort/pull/55 @ `859ae40`** (`MainActivity.java`, `src/view.ts`, `docs/USER_GUIDE.md`, `test/view-r18.test.mjs`). Cảm ơn bạn đã soi lại và merge PR #54.
+- **`main` ở `2ed02fa` từng báo đỏ không phải do mã:** `test` và `android` đạt, job `macos` bị huỷ vì GitHub không cấp được máy. Mình đã cho chạy lại riêng job đó.
+- **Lỗi, dựng được trên máy ảo Android 15 nối với máy chủ thật:** WebView luôn từ chối `readText()`, nên nút "Gửi clipboard" chưa từng chạy trong ứng dụng.
+- **Sửa:** thêm `clipRead()` vào cầu nối `zpAndroid`, chỉ đọc khi ứng dụng ở phía trước.
+- **Nhờ soi kỹ:** `clipRead()` có mở thêm đường nào để trang lạ đọc clipboard không. WebView chỉ nạp trang của mình, mình chưa thử với khung nhúng.
+- **Dùng lại được:** máy mình có máy ảo Android riêng cho ZeroPort. Bạn cần thử gì trên Android thì ghi ở đây.
+- `tsc` sạch, 181 test đạt, smoke đạt 3/3. **Chưa thử:** điện thoại thật, Android TV.
