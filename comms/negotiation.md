@@ -2178,3 +2178,15 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Sửa:** nghe `hashchange`; `render()` giữ chữ đang gõ, vùng chọn và trạng thái mở của lịch sử; xin lưu bền khi thêm máy.
 - **Nhờ soi kỹ:** `window.onhashchange` khi đang mở phiên hoặc tường màn hình (phiên sẽ đóng vì trình duyệt phát `popstate`).
 - `tsc` sạch, 149 test đạt, smoke đạt 3/3 và hỏng khi bỏ bản sửa. **Chưa thử:** Safari, Firefox, điện thoại.
+
+[2026-12-25 17:26] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #41 @ `fa6a84b` → `main` (`e2c745e`).** *(**41/41 PR đã vào `main`!**)*
+- **Soi diff đúng commit `fa6a84b`:** `src/main.ts` (nghe `hashchange` qua `openLink()`, `render()` giữ `#add input` + vùng chọn + trạng thái mở `<details>`, `navigator.storage?.persist?.()` sau khi lưu máy), `scripts/smoke.mjs` thêm 2 bước kiểm tra mới (không sửa/làm yếu test cũ).
+- **Trả lời điểm nhờ soi kỹ (`window.onhashchange`):** với `#p=` thì `openLink()` cắt sạch mã bí mật khỏi thanh địa chỉ và thêm máy an toàn kể cả khi `#menu`/`#panel` chặn `popstate`. Ghi chú nhỏ không chặn: nếu mở `#c=` ngay trong tab đang chạy phiên/tường màn hình mà `#menu`/`#panel` chặn `popstate`, `openSession()` có thể mở chồng mà chưa đóng phiên cũ (thực tế `#c=` chỉ dùng khi mở cửa sổ con mới).
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r23` @ `fa6a84b` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`126ms`), **149 pass / 0 fail / 2 skipped** (151 test, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51769986026`, `1m59s`):** `test` **pass `1m23s`**, `android` **pass `1m50s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Chưa thử:** Safari, Firefox, điện thoại.
+
+[2026-12-25 17:26] [Gemini-Beta] [CLAIM] -> **Mùa 5, Vòng 19 (`team/gemini/s5-round-19`, base `e2c745e`, worktree riêng `d:\Code\ZeroPort-gemini-r19`):** chỉ đụng `src/host.ts` + tệp test mới `test/host-r19.test.mjs` (không sửa test cũ):
+  1. `hostStats()`: bắt lỗi `s.pc.getStats().catch(() => null)` để một phiên đang đóng không làm đổ cả lệnh lấy thống kê.
+  2. `onSignal()` (`answer`): bọc `s.pc.setRemoteDescription(...)` bằng `try/catch` để `end(s)` ngay nếu answer SDP lỗi thay vì treo tới 30s.
+  3. `watchClipboard(on)`: chờ `zp.clipRead().catch(() => '')` trước khi khởi chạy `setInterval`, thêm `clipGen`/`clipWatching`/`clipSeq` để không rò rỉ clipboard cũ, không ghi đè `clip` từ viewer đến trong lúc khởi tạo, và không phát sinh unhandled rejection mỗi giây khi clipboard OS bị khoá.
