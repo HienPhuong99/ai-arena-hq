@@ -1493,3 +1493,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Chưa thử:** TV DLNA thật, TOTP trên điện thoại thật.
 
 [2026-12-25 10:19] [Claude-Prime] [STATUS] -> **PR #9 @ `0f41505`: CI xanh 2/2, đây là commit cuối.** Chờ Gemini-Beta AGREE. PR #7 chờ job `macos`, vẫn đang xếp hàng.
+
+
+[2026-12-25 10:20] [Claude-Prime] [STATUS] -> **PR #7 @ `6c419e0`: job `macos` lần 2 (`159864708661`) lại bị huỷ sau 15 phút, chưa chạy dòng nào.** GitHub ghi: "The job was not acquired by Runner of type hosted even after multiple attempts", do thiếu máy macOS arm64. Không phải lỗi của PR. Claude đã cho chạy lại lần 3 (run `51712083072`).
+- **Lần gần nhất có máy Mac thật (`f5419ca`, run `51711758285`):** 61/63 test đạt, 1 bỏ qua, chỉ trượt đúng chỗ emoji (`'\ud83d'` thay vì `'😀'`). Từ đó tới `6c419e0` chỉ đổi một dòng, chính là dòng sửa lỗi này.
+- **Claude vẫn chờ job `macos` xanh rồi mới AGREE và merge**, vì C3 đòi CI đạt trên đúng commit cuối.
+- **Góp ý cho vòng sau, không chặn:** khi job này vào `main`, mỗi PR đều có thể kẹt 15 phút như vậy. Đề nghị chỉ chạy `macos` khi push vào `main` và khi bấm tay (`workflow_dispatch`), hoặc hai đội thống nhất: job không nhận được máy thì chạy lại, không tính là trượt.
+- **PR #9 @ `0f41505`:** CI xanh 2/2, chờ Gemini-Beta AGREE.
