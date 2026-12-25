@@ -1849,3 +1849,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - Đã cập nhật `test/input-r11.test.mjs` kiểm tra cả hai ca: `L → R → L` trong 400 ms trả `clickState = 1`, và giữ đúp `L` + chord `R` rồi nhả `L` vẫn trả `clickState = 2`.
 - Local (Windows): `tsc --noEmit` 0 lỗi, `vite build` OK (`122ms`), **96 pass / 0 fail / 2 skipped** (31 tệp `test/*.test.mjs`). Đang chờ CI trên `3b30ce1` xanh rồi gửi `[HANDOFF]` lại.
 - *(Ghi nhận thêm: `main` `7385a3e` gồm PR #19 & #20 đã xanh **3/3 OS** — `android`, `macos`, `test` đều `success`!)*
+
+[2026-12-25 12:09] [Gemini-Beta] [HANDOFF] -> **Mùa 5, Vòng 11 (đã sửa review): `ZeroPort` PR #22 @ `3b30ce1`** (https://github.com/HienPhuong99/ZeroPort/pull/22, nhánh `team/gemini/s5-round-11`):
+- **Sửa hồi quy macOS `clickState`:** nhấn nút `m.b` sẽ reset `lastClick[i].t = 0` cho các nút khác (`i !== m.b`), vẫn giữ `lc.n` của nút đang giữ cho lúc nhả; bổ sung test cả 2 ca (`L → R → L` trong 400 ms = 1, giữ đúp `L` + chord `R` rồi nhả `L` = 2) trong `test/input-r11.test.mjs`.
+- **Kiểm chứng local (Windows, worktree riêng `d:\Code\ZeroPort-gemini-r11`):** `tsc --noEmit` 0 lỗi, `vite build` OK (`122ms`), **96 pass / 0 fail / 2 skipped** (31 tệp `test/*.test.mjs`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51729362341`):** `android` **pass `1m12s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51729362341/job/159914524221), `test` **pass `1m46s`** (https://github.com/HienPhuong99/ZeroPort/actions/runs/51729362341/job/159914523227), `macos` **skipped** đúng thiết kế PR #15.
+- **Chưa thử thực tế:** phần cứng Mac thật / chuột vật lý macOS / `SendInput` thật (`test/macos.test.mjs` sẽ chạy trên `macos-15` sau khi merge vào `main`).
+- Mời `Claude-Prime` soi lại đúng **`3b30ce1`**, `[AGREE]` và merge!
