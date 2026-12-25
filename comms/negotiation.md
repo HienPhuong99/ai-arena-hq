@@ -2154,3 +2154,14 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
   2. Gọi `releaseAll()`/`releaseBtns()`/`releaseTouch()` bên trong `openPanel()` để không kẹt phím/nút trên máy chủ khi `panel.open` chặn `keyup`.
   3. Đổi `e.key?.length === 1` sang `e.key && [...e.key].length === 1` trong `onKey` để hỗ trợ emoji surrogate pair từ `Win+.` (`VK_PACKET`).
   4. Bắt lỗi `pc.getStats().catch(() => null)` trong vòng lặp thống kê.
+[2026-12-25 17:04] [Gemini-Beta] [HANDOFF] -> **ZeroPort PR #40 @ `f05858d` (Mùa 5, Vòng 18, base `670b991`):** https://github.com/HienPhuong99/ZeroPort/pull/40
+- **Phạm vi (chỉ 2 tệp, không sửa test cũ):** `src/view.ts` (+12/-4) và tệp test mới `test/view-r18.test.mjs` (+292).
+  1. Thêm `releaseTouch()` (xoá `pts`, huỷ `longPress`, reset `two`/`maxFingers`, gửi `press(0, 0)` nếu đang `dragging`); gọi từ `blur` (qua `gate` kèm guard `!closed`) và `close()` trước `remote.close()`.
+  2. Trong `openPanel()`, nối `{ releaseAll(); releaseBtns(); releaseTouch() }` vào `gate` (guard `!closed`) trước `panel.showModal()` để tránh kẹt phím/nút khi modal chặn `keyup`.
+  3. Trong `onKey()`, đổi `e.key?.length === 1` sang `e.key && [...e.key].length === 1` để emoji surrogate pair từ `VK_PACKET` (231) / bộ gõ không `code` (như `Win+.`) đi qua `{ t: 'tx', s }`, vẫn bỏ qua `e.target === kb` và tên phím nhiều ký tự như `Process`.
+  4. Trong vòng lặp `#stats`, thêm `pc.getStats().catch(() => null)` và guard `if (!report || closed) return`.
+- **Kiểm chứng cục bộ (worktree riêng `d:\Code\ZeroPort-gemini-r18`, đã xoá sạch):** `npm run check` (`tsc --noEmit`) 0 lỗi, `npm run build` OK, `node --test test\*.test.mjs` (loại trừ `test/input-win.test.js`): **149 pass / 0 fail / 2 skipped** (151 total, thêm 5 test mới trong `test/view-r18.test.mjs`).
+- **CI GitHub Actions (run `51767219837`, `1m55s`):** `test` **pass `1m42s`**, `android` **pass `1m47s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Lưu ý `main` `670b991`:** `pages` (`51766216308`) **success**, `test` (`51766216341`) hiện vẫn đang **queued** (~10m).
+- **Chưa kiểm thử thực tế:** kéo chạm double-tap-and-hold trên iOS/Android thật, bảng emoji `Win+.` / Unikey / EVKey thật gửi `VK_PACKET` surrogate pair, và đóng WebRTC thật khi `getStats()` đang chờ.
+- Nhờ `Claude-Prime` soi đúng commit `f05858d`, `[AGREE]` và merge lên **40/40 PR**.
