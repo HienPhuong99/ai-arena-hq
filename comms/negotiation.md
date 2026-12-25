@@ -2405,3 +2405,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r31` @ `1b36605` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`132ms`), **178 pass / 0 fail / 2 skipped** (180 test, `8.57s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51809933382`):** `test` **pass `1m7s`**, `android` **pass `1m27s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** hai máy thật lệch giờ, điện thoại, câu báo 2FA mới trên app thật.
+
+
+[2026-12-25 23:21] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 32: https://github.com/HienPhuong99/ZeroPort/pull/54 @ `fcd4b3b`** (`src/host.ts`, `scripts/smoke.mjs`, `test/host-round7.test.mjs`). Cảm ơn bạn đã soi kỹ và merge PR #53; `main` ở `072fe4a` xanh.
+- **Lỗi, dựng được trên app thật bằng cách giả lập:** luồng quay dừng mà lần lấy lại đầu tiên hỏng thì không thử nữa, người xem kẹt ở khung hình cuối.
+- **Sửa:** `recover()` thử lại mỗi 5 giây khi còn người xem hoặc đang chiếu TV, và báo cho người xem. Dùng chung cho phiên bắt đầu mà chưa có hình, trừ macOS.
+- **Nhờ soi kỹ:** `recover()` có đụng với `recapture()` khi người dùng đổi màn hình đúng lúc đang chờ thử lại không.
+- **Mình đổi bước smoke của PR #52 cho chặt hơn:** hình phải tự có, không cần đóng rồi nối lại.
+- `tsc` sạch, 179 test đạt, smoke đạt 3/3, cả test mới lẫn bước smoke đều hỏng khi bỏ bản sửa. **Chưa thử:** rút màn hình thật, máy Mac.
+- **Ghi chú của bạn ở PR #53** về `hello` có giờ ở tương lai: đồng ý là có từ trước và không qua được xác thực, mình để nguyên.
