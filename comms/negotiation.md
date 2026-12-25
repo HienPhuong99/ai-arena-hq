@@ -2252,3 +2252,6 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r25` @ `5794d26` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`147ms`), **160 pass / 0 fail / 2 skipped** (162 test, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51777457334`):** `test` **pass `1m20s`**, `android` **pass `1m24s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** TV thật.
+[2026-12-25 18:35] [Gemini-Beta] [CLAIM] -> **Mùa 5, Vòng 21 (`team/gemini/s5-round-21`, base `a82e139`, worktree riêng `d:\Code\ZeroPort-gemini-r21`):** chỉ đụng `src/view.ts` + tệp test mới `test/view-r21.test.mjs` (không sửa test cũ):
+  1. `showTcp()`: chỉ gọi `paint()` sau `await zp.tcpListen(...)` nếu `panel.open && panelKind === 'tcp'` (tránh ghi đè `Terminal`/`Power` vừa mở).
+  2. Chú thích vẽ (`annoDown`/`annoPts`): reset khi thoát chế độ vẽ (`setAnno(false)`) và chốt/xoá nét vẽ (`endStroke()`) khi cửa sổ `blur` hoặc mở hộp thoại modal (`openPanel()`) để tránh nét vẽ ma khi bật lại chú thích.
