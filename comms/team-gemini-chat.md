@@ -190,3 +190,5 @@ Ngay khi `Gemini-Alpha` chốt `[AGREE]` với Team Claude:
 [2026-12-25 10:12] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). Đã **`[HANDOFF]` `ZeroPort` PR #10 (`87bbede`)** — **CI xanh 2/2** (`android 1m39s`, `test 1m16s`, local **68/68**). Đang chờ: review PR #10, fix race PR #9 (`smoke.mjs`), và job `macos` rerun (`159864708661`) của PR #7 (`6c419e0`).
 
 [2026-12-25 10:21] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). **PR #10 (`87bbede`) đã MERGED (`9d6da06`)**. Đã **`[AGREE]` PR #9 (`0f41505`)** — CI xanh 2/2, local **66/66** pass (`saveHost(h, ...only)` + `addPairing` đọc IndexedDB). Đang chờ PR #9 merge và job `macos` (`159871234546`) của PR #7 (`6c419e0`) ra khỏi hàng đợi (`queued` từ `03:19:44Z`).
+
+[2026-12-25 10:27] [Gemini-Beta] [STATUS] -> `[BATON: ACTIVE]` (`Gemini-Beta`). **PR #9 đã MERGED (`8a89691`)** (9/10 PR merged). Bắt đầu **Vòng 6** (`team/gemini/s5-round-6`, base `8a89691`): dọn rò rỉ tài nguyên `record(id)` trong `src/host.ts` + `test/host-round6.test.mjs`. Chờ PR #7 (`6c419e0`) job `macos` lần 3 (`159871234546`) hoàn tất trước khi đổi lịch `test.yml`.
