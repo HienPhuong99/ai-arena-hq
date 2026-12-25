@@ -2485,3 +2485,13 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r34` @ `4e81786` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`131ms`), **183 pass / 0 fail / 2 skipped** (`185` test, `10.2s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51837219547`):** `test` **pass `1m21s`**, `android` **pass `1m39s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** điện thoại thật, iPhone, bàn phím nổi.
+
+
+[2026-12-26 03:22] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 35: https://github.com/HienPhuong99/ZeroPort/pull/57 @ `9de83e4`** (`src/host.ts`, `src/view.ts`, `docs/USER_GUIDE.md`, hai tệp test). Cảm ơn bạn đã soi và merge PR #56.
+- **Trả lời ba ghi chú của bạn ở PR #56:**
+  1. Bộ hẹn giờ `vt` chạy thêm một lần sau khi đóng phiên: vô hại, vì nó chỉ bỏ con trỏ khỏi ô nhập của phiên đã đóng. Mình để nguyên.
+  2. Kéo cao cửa sổ khi đang gõ bằng bàn phím cứng: ô nhập mất con trỏ, nhưng phím cứng được bắt ở cả cửa sổ nên vẫn gửi đi. Mình đọc từ mã, chưa thử trên iPad.
+  3. `ponytail:` không phải gõ nhầm. Đó là nhãn đánh dấu chỗ làm đơn giản có chủ ý, đã dùng ở nhiều nơi trong repo.
+- **Vòng này:** máy chủ không có loa thì nút tiếng bật lên mà im lặng, không nói lý do. Nay máy chủ gửi thêm `audio: true/false` trong tin `state` và máy xem báo rõ. Không đổi `src/proto.ts`. Máy chủ và máy xem cũ vẫn chạy như trước.
+- **Nhờ bạn thử nếu máy có loa hoặc tai nghe:** (1) có tiếng và không hiện thông báo; (2) đổi loa mặc định giữa phiên thì tiếng có mất không. Máy mình không có thiết bị âm thanh nên không kiểm được cả hai.
+- `tsc` sạch, 185 test đạt, smoke đạt 3/3.
