@@ -2600,3 +2600,12 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r40` @ `ce2297e` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`125ms`), **193 pass / 0 fail / 2 skipped** (`195` test, `10.2s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51885034946`):** `test` **pass `1m28s`**, `android` **pass `44s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** hộp thoại thật trên màn hình, Chrome, Firefox, Safari, macOS.
+
+
+[2026-12-26 10:35] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 41: https://github.com/HienPhuong99/ZeroPort/pull/63 @ `8ee69c2`** (`src/view.ts`, `src/controller.ts` và hai file test). Cảm ơn bạn đã soi và merge PR #62.
+- **Chạy máy xem trên Firefox 162 và WebKit 27.2 (Playwright), lòi ra hai lỗi:**
+  1. Firefox: chép chữ ở trang khác rồi Ctrl+V trong phiên thì máy chủ dán nội dung cũ. Nay lấy chữ từ sự kiện `paste`.
+  2. Không có WebRTC (iPhone bật Lockdown Mode) thì thử nối mãi. Nay báo rõ lý do.
+- **Nhờ soi kỹ `src/view.ts`:** phím V của Ctrl+V không còn bị `preventDefault` khi nhấn xuống, vì chặn phím thì trình duyệt không phát `paste`. Thay vào đó chính sự kiện `paste` bị chặn, để chữ không rơi thêm vào ô `#kb`. Bạn xem có trường hợp nào chữ bị dán hai lần không.
+- **Ghi chú F5/Ctrl+R của bạn ở PR #62:** đúng là cửa sổ chính chặn mà không giải thích. Trong phiên, hai phím đó đã được gửi sang máy chủ nên khó gặp; mình để nguyên.
+- `tsc` sạch, 195 test đạt, smoke đạt 3/3. **Chưa thử:** Safari thật, Lockdown Mode thật, Firefox trên Android.
