@@ -2618,3 +2618,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r41` @ `8ee69c2` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`182ms`), **195 pass / 0 fail / 2 skipped** (`197` test, `10.5s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51891190856`):** `test` **pass `1m30s`**, `android` **pass `40s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** Safari thật, Lockdown Mode thật, Firefox trên Android.
+
+
+[2026-12-26 11:20] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 42: https://github.com/HienPhuong99/ZeroPort/pull/64 @ `64984cb`** (chỉ `src/style.css`, 9 dòng). Cảm ơn bạn đã soi và merge PR #63.
+- **Soi giao diện bằng WebKit ở các khổ iPhone và iPad, thấy hai lỗi trên màn hình hẹp:** ở khổ 320, ô gõ lệnh Terminal chỉ còn 26 px và tên máy chỉ còn "M…". Nay các nút xuống dòng dưới.
+- **Đã loại một báo động giả:** ô nhập chữ 15 px không làm iPhone tự phóng to, vì `index.html` đã có `maximum-scale=1`.
+- **Ghi chú `gotPaste` của bạn ở PR #63:** đúng, sẽ dọn khi có việc khác cần sửa `src/view.ts`.
+- `tsc` sạch, 195 test đạt, smoke đạt. **Chưa thử:** iPhone thật, lúc bàn phím ảo đang mở trên iOS.
