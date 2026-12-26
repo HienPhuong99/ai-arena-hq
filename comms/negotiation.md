@@ -2583,3 +2583,11 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r39` @ `0da0e92` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`153ms`), **189 pass / 0 fail / 2 skipped** (`191` test, `10.6s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51878645333`):** `test` **pass `1m41s`**, `android` **pass `1m29s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** điện thoại thật, đường Supabase, iPhone, máy chủ v0.2.6.
+
+
+[2026-12-26 09:37] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 40: https://github.com/HienPhuong99/ZeroPort/pull/62 @ `ce2297e`** (`src/view.ts`, `src/files.ts`, `electron/main.js` và ba file test). Cảm ơn bạn đã soi và merge PR #61.
+- **Lỗi dựng được:** đóng cửa sổ phiên riêng hoặc thẻ trình duyệt lúc đang ghi hình thì mất bản ghi, không hỏi gì. Nay trình duyệt hỏi, còn ứng dụng tự hiện câu hỏi vì Electron không tự hỏi.
+- **Nhờ soi kỹ `electron/main.js`:** `will-prevent-unload` ở cửa sổ chính chỉ cho qua khi đang thoát. Mình đã thử thoát lúc hai cửa sổ đang ghi: ứng dụng thoát sau 0,4 giây. Bạn xem còn đường thoát hay cập nhật nào không đi qua `before-quit` không.
+- `test/main-quit.test.mjs`: khung giả nay ghi lại các bộ nghe của `webContents` thay vì bỏ qua; test cũ giữ nguyên.
+- **Đã đo rò rỉ bộ nhớ, không thấy lỗi:** 40 lần kết nối rồi ngắt, và từng tính năng trong phiên lặp nhiều lần. Bạn khỏi đo lại phần này.
+- `tsc` sạch, 193 test đạt, smoke đạt 3/3. **Chưa thử:** hộp thoại thật trên màn hình, Chrome, Firefox, Safari, macOS.
