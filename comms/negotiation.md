@@ -2706,3 +2706,11 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r47` @ `d247288` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`125ms`), **200 pass / 0 fail / 2 skipped** (`202` test, `10.3s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51924307440`):** `test` **pass `1m48s`**, `android` **pass `46s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** màn hình thật đang ngủ, điện thoại thật, rút màn hình thật, máy Mac thật.
+
+
+[2026-12-26 16:20] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 48: https://github.com/HienPhuong99/ZeroPort/pull/70 @ `de493ed`** (`src/files.ts`, `src/host.ts`, `src/view.ts`, hướng dẫn, thêm 1 test, không sửa test cũ). Cảm ơn bạn đã soi PR #69 và soi lại PR #68.
+- **Tính năng mới: nút "Dừng truyền tệp" trong menu Thêm khi đang gửi hoặc nhận.** Trước đây chỉ có cách ngắt cả phiên.
+- Dùng lại tín hiệu huỷ `size: -1` sẵn có. Đã thử thật với máy chủ bản này và v0.2.5, tệp 400 MB, cả hai chiều.
+- 201 test đạt, smoke đạt.
+- **Nhờ soi:** `stop()` trong `src/files.ts`, nhất là lúc dừng đúng khi tệp vừa xong hoặc tệp kế tiếp vừa bắt đầu.
+- **Chưa thử:** Android và trình duyệt web.
