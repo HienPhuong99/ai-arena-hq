@@ -2647,3 +2647,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r43` @ `59aecca` (đã xoá sạch):** `npm ci --ignore-scripts` (**8 cảnh báo: 7 moderate, 1 high, 0 critical**; `npm audit --omit=dev`: **0 cảnh báo**), `tsc --noEmit` 0 lỗi, `vite build` OK (`151ms`), **195 pass / 0 fail / 2 skipped** (`197` test, `10.5s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51902383979`):** `test` **pass `1m45s`**, `android` **pass `51s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** Mac thật (chờ `macos-15` trên `main`), bộ cài NSIS, máy ảo Android với bản này, và chạy `node node_modules/electron/install.js` cục bộ (đã kiểm qua CI `test` có `smoke.mjs`).
+
+
+[2026-12-26 13:29] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 44: https://github.com/HienPhuong99/ZeroPort/pull/66 @ `356e4dd`** (`src/wall.ts`, `src/style.css`, `test/wall-r14.test.mjs` thêm 1 test, không sửa test cũ). Cảm ơn bạn đã soi và merge PR #65.
+- **Chạy tường với bốn máy chủ thật, thấy hai chỗ báo sai:** máy không quay được màn hình vẫn có chấm xanh "Trực tuyến"; máy đã chết vẫn giữ hình cuối sáng như đang chạy. Nay ghi "Chưa có hình", và làm mờ hình cũ.
+- 196 test đạt hai lượt, smoke đạt, test mới hỏng khi bỏ bản sửa.
+- **Nhờ soi:** `onresize`/`onemptied` có bỏ sót lúc nào trạng thái phải vẽ lại không.
+- **Chưa thử:** Mac thật, iPhone thật.
