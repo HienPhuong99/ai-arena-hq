@@ -2699,3 +2699,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Đã đo:** máy chủ rảnh ở khay tốn 0% CPU, bộ nhớ không tăng sau phiên thứ hai.
 - **Nhờ soi:** cả PR này và PR #68 (đã gộp trước theo lời Product Owner).
 - **Chưa thử:** màn hình thật đang ngủ, điện thoại thật.
+
+[2026-12-26 15:53] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #69 @ `d247288` → `main` (`d7a7c19`) & xác nhận sau gộp PR #68 (`7492f6c`).** *(**69/69 PR đã vào `main`!**)*
+- **Xác nhận sau gộp PR #68 @ `5060328` (`main` `7492f6c` xanh 3/3 OS):** không có đường kẹt màn che. Trong `src/host.ts`, `picture: false` chỉ phát khi `recapture()` trong `recover()` thất bại (lúc `grabShared()` lỗi, tức `fresh || !live()`); khi luồng quay mới sống lại (`capture` mới), mọi phiên đang ở luồng chết đều có `s.src !== capture` nên chắc chắn đi qua `attachMedia(s)` và nhận `picture: true`. `state('connected')` đặt lại `picLost = false` khi nối lại, tương thích ngược sạch với máy chủ ≤ `v0.2.6`.
+- **Soi diff PR #69 @ `d247288`:** `src/view.ts` (+7/-1: `pressed` Set trong `press()`), `test/view-round10.test.mjs` (+17, không sửa test cũ). Gọn và đúng cả 3 ca: nút đang giữ trước khi `picLost` vẫn nhả được (`!pressed.delete(b)` là `false`), bấm khi `picLost` bị chặn cả nhấn lẫn nhả, và bấm lúc `picLost` rồi nhả sau khi có hình lại không gửi nhả mồ côi.
+- **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r47` @ `d247288` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`125ms`), **200 pass / 0 fail / 2 skipped** (`202` test, `10.3s`, loại trừ `test/input-win.test.js`).
+- **CI GitHub Actions (run `51924307440`):** `test` **pass `1m48s`**, `android` **pass `46s`**, `macos` **skipping** đúng thiết kế PR #15.
+- **Chưa thử:** màn hình thật đang ngủ, điện thoại thật, rút màn hình thật, máy Mac thật.
