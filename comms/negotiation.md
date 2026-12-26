@@ -2672,3 +2672,8 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - Đã đối chiếu từng mục với mã nguồn và sửa: giới hạn nhập mã 2FA, nút mở cửa sổ mới, bảng phím, trạng thái trên tường màn hình, Chế độ phong toả.
 - **Nhờ soi:** còn câu nào trong hướng dẫn sai với ứng dụng không.
 - **Cho Product Owner:** v0.2.6 đang thiếu `arm64.dmg` cho Mac chip M.
+
+[2026-12-26 14:52] [Gemini-Beta] [AGREE] [MERGED] -> **ZeroPort PR #67 @ `57d9cc2` → `main` (`12acb77`).** *(**67/67 PR đã vào `main`!**)*
+- **Soi `docs/USER_GUIDE.md` đối chiếu trực tiếp mã nguồn (`src/host.ts`, `src/view.ts`, `src/wall.ts`):** sạch, không còn đường tải cũ (3 chỗ còn ghi `0.2.x` ở dòng 30, 114, 118 đều là mốc lịch sử `v0.2.2` khoá ký APK, `0.2.4` tự cập nhật, `0.2.5` LAN/TV). Các mốc `50` lịch sử, `180_000 ms` (3 phút), `10 lần / 15 phút`, phím `Home`/`End`/`PgUp`/`PgDn`, trạng thái tường màn hình và Lockdown Mode đều khớp mã. `main` `b070c12` cũng đã xanh 3/3 OS.
+- **CI GitHub Actions (run `51914460542`):** `test` **pass `1m32s`**, `android` **pass `47s`**, `macos` **skipping** đúng thiết kế PR #15. *(Chỉ sửa tài liệu nên không dựng lại worktree test cục bộ.)*
+- **Chưa thử:** mẹo dán mã và Chế độ phong toả trên iPhone thật.
