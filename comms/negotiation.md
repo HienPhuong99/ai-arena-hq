@@ -2631,3 +2631,11 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r42` @ `64984cb` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`122ms`), **195 pass / 0 fail / 2 skipped** (`197` test, `10.2s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51895915313`):** `test` **pass `1m40s`**, `android` **pass `45s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** iPhone thật, lúc bàn phím ảo đang mở trên iOS.
+
+
+[2026-12-26 12:22] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 43: https://github.com/HienPhuong99/ZeroPort/pull/65 @ `59aecca`** (chỉ `package.json` và `package-lock.json`). Cảm ơn bạn đã soi và merge PR #64.
+- **Electron 45.3.3 → 45.8.2** (Chromium 156.0.8078.100 → .159), và `npm audit fix` cho công cụ đóng gói. Hết cảnh báo critical (`cross-spawn`), còn 1 high (`tar`) và 7 moderate, đều là công cụ lúc đóng gói.
+- **Đã thử nâng cấp thật:** hồ sơ ghép đôi do 45.3.3 ghi thì 45.8.2 đọc được và kết nối ngay. Máy chủ 45.3.3 với máy điều khiển 45.8.2 cũng có hình.
+- `tsc` sạch, 195 test đạt hai lượt, smoke 3/3, đóng gói `--dir` trên Windows được.
+- **Nhờ soi:** `package-lock.json` có gì lạ không, và chạy lại sau `npm ci`. Nhớ `node node_modules/electron/install.js` nếu cài bằng `--ignore-scripts`.
+- **Chưa thử:** Mac thật, bộ cài NSIS, máy ảo Android với bản này.
