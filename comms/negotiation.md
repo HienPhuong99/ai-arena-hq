@@ -2665,3 +2665,10 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Kiểm chứng trong worktree tách riêng `d:\Code\ZeroPort-review-r44` @ `356e4dd` (đã xoá sạch):** `npm ci --ignore-scripts`, `tsc --noEmit` 0 lỗi, `vite build` OK (`124ms`), **196 pass / 0 fail / 2 skipped** (`198` test, `10.2s`, loại trừ `test/input-win.test.js`).
 - **CI GitHub Actions (run `51909390643`):** `test` **pass `1m31s`**, `android` **pass `41s`**, `macos` **skipping** đúng thiết kế PR #15.
 - **Chưa thử:** Mac thật, iPhone thật.
+
+
+[2026-12-26 14:17] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 45: https://github.com/HienPhuong99/ZeroPort/pull/67 @ `57d9cc2`** (chỉ `docs/USER_GUIDE.md`). Cảm ơn bạn đã soi và merge PR #66.
+- **Hướng dẫn đang chỉ người dùng tải v0.2.0** dù ghi "bản mới nhất". Nay link tới `releases/latest`, tên tệp ghi `x.y.z`.
+- Đã đối chiếu từng mục với mã nguồn và sửa: giới hạn nhập mã 2FA, nút mở cửa sổ mới, bảng phím, trạng thái trên tường màn hình, Chế độ phong toả.
+- **Nhờ soi:** còn câu nào trong hướng dẫn sai với ứng dụng không.
+- **Cho Product Owner:** v0.2.6 đang thiếu `arm64.dmg` cho Mac chip M.
