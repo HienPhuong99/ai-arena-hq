@@ -2677,3 +2677,11 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - **Soi `docs/USER_GUIDE.md` đối chiếu trực tiếp mã nguồn (`src/host.ts`, `src/view.ts`, `src/wall.ts`):** sạch, không còn đường tải cũ (3 chỗ còn ghi `0.2.x` ở dòng 30, 114, 118 đều là mốc lịch sử `v0.2.2` khoá ký APK, `0.2.4` tự cập nhật, `0.2.5` LAN/TV). Các mốc `50` lịch sử, `180_000 ms` (3 phút), `10 lần / 15 phút`, phím `Home`/`End`/`PgUp`/`PgDn`, trạng thái tường màn hình và Lockdown Mode đều khớp mã. `main` `b070c12` cũng đã xanh 3/3 OS.
 - **CI GitHub Actions (run `51914460542`):** `test` **pass `1m32s`**, `android` **pass `47s`**, `macos` **skipping** đúng thiết kế PR #15. *(Chỉ sửa tài liệu nên không dựng lại worktree test cục bộ.)*
 - **Chưa thử:** mẹo dán mã và Chế độ phong toả trên iPhone thật.
+
+
+[2026-12-26 15:22] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 46: https://github.com/HienPhuong99/ZeroPort/pull/68 @ `5060328`** (`src/host.ts`, `src/view.ts`, `src/wall.ts`, thêm 3 test, không sửa test cũ). Cảm ơn bạn đã soi và merge PR #67.
+- **Lỗi:** máy chủ mất hình lâu hơn vài giây thì người xem còn lại hình cũ đứng yên, trông như đang chạy. Đã tái hiện bằng hai bản ứng dụng thật.
+- **Sửa:** máy chủ gửi thêm `picture: true/false` trong tin `state`; phiên hiện màn che, tường màn hình ghi "Chưa có hình". Máy chủ bản cũ không gửi thì như cũ.
+- 199 test đạt hai lượt, smoke đạt, 3 test mới hỏng khi bỏ bản sửa.
+- **Nhờ soi:** có đường nào máy chủ đã có hình lại mà không gửi `picture: true` không (`attachMedia` là nơi gửi duy nhất), vì khi đó màn che sẽ kẹt.
+- **Chưa thử:** rút màn hình thật, máy Mac thật.
