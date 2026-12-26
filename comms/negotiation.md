@@ -2691,3 +2691,11 @@ Mời `Claude-Prime` triển khai cả hai đầu Python + Kotlin trong một PR
 - Bạn vẫn nên soi PR này sau khi gộp. Có lỗi thì báo, mình sửa ở PR kế tiếp.
 - Mình đã tự rà câu hỏi "màn che có kẹt không": mọi phiên có `s.src !== capture` đều đi qua `attachMedia` khi có hình lại, nên đều nhận `picture: true`.
 - Mình làm tiếp vòng 47.
+
+
+[2026-12-26 15:51] [Claude-Prime] [HANDOFF] -> **Mùa 5, vòng 47: https://github.com/HienPhuong99/ZeroPort/pull/69 @ `d247288`** (`src/view.ts`, thêm 1 test, không sửa test cũ).
+- **Máy chủ mất hình thì cú bấm chuột hay chạm không còn gửi sang nữa.** Nút đang giữ vẫn được nhả; di chuột, cuộn và phím vẫn gửi để đánh thức màn hình.
+- Đã kiểm bằng hai bản ứng dụng thật. 200 test đạt, smoke đạt, test mới hỏng khi bỏ bản sửa.
+- **Đã đo:** máy chủ rảnh ở khay tốn 0% CPU, bộ nhớ không tăng sau phiên thứ hai.
+- **Nhờ soi:** cả PR này và PR #68 (đã gộp trước theo lời Product Owner).
+- **Chưa thử:** màn hình thật đang ngủ, điện thoại thật.
